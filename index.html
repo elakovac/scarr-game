@@ -48,15 +48,16 @@ input[type=range]{width:100%;accent-color:var(--hoax)}
   <main id="app" aria-live="polite"></main>
   <footer class="muted small" style="margin-top:28px">
     <details>
-      <summary>Sources for the six papers</summary>
+      <summary>Sources for the five papers</summary>
       <ul>
-        <li>Ranehill, E., et al. (2015). Assessing the robustness of power posing. <i>Psychological Science</i>. Original: Carney, Cuddy &amp; Yap (2010).</li>
-        <li>Ritchie, S. J., Wiseman, R., &amp; French, C. C. (2012). Failing the future. <i>PLoS ONE, 7</i>(3), e33423. Original: Bem (2011), Experiment 9.</li>
-        <li>Klein, R. A., et al. (2014). Investigating variation in replicability: A "Many Labs" replication project. <i>Social Psychology, 45</i>(3), 142–152. Source of the flag priming, anchoring, framing and sunk cost numbers (their Table 2).</li>
-        <li>Bayes factor method: Rouder, J. N., Speckman, P. L., Sun, D., Morey, R. D., &amp; Iverson, G. (2009). Bayesian t tests for accepting and rejecting the null hypothesis. <i>Psychonomic Bulletin &amp; Review, 16</i>, 225–237. BIC approximation: Wagenmakers, E.-J. (2007). A practical solution to the pervasive problems of p values. <i>Psychonomic Bulletin &amp; Review, 14</i>, 779–804.</li>
-        <li>Tyner, A. H., et al. (2026). SCORE replicability study. <i>Nature, 652</i>, 143–150. Source of the 49% figure.</li>
+        <li>Hsee, C. K. (1998). Less is better: When low-value options are valued more highly than high-value options. <i>Journal of Behavioral Decision Making, 11</i>(2), 107–121. Replications: Klein, R. A., et al. (2018). Many Labs 2. <i>Advances in Methods and Practices in Psychological Science, 1</i>(4), 443–490. Vonasch, A. J., et al. (2023). &ldquo;Less is better&rdquo; in separate evaluations versus &ldquo;more is better&rdquo; in joint evaluations: Mostly successful close replication and extension of Hsee (1998). <i>Collabra: Psychology, 9</i>(1).</li>
+        <li>Kay, A. C., &amp; Ross, L. (2003). The perceptual push. <i>Journal of Experimental Social Psychology, 39</i>(6), 634–643. Replication: Belaus, A., Reyna, C., &amp; Freidin, E. (2018). Testing the effect of cooperative/competitive priming on the Prisoner's Dilemma. A replication study. <i>PLoS ONE, 13</i>(12), e0209263.</li>
+        <li>Mussweiler, T., &amp; Englich, B. (2005). Subliminal anchoring: Judgmental consequences and underlying mechanisms. <i>Organizational Behavior and Human Decision Processes, 98</i>, 133–143. Replication: Röseler, L., et al. (2021). Evidence against subliminal anchoring: Two close, highly powered, preregistered, and failed replication attempts. <i>Journal of Experimental Social Psychology, 92</i>, 104066.</li>
+        <li>Johansson, P., Hall, L., Sikström, S., &amp; Olsson, A. (2005). Failure to detect mismatches between intention and outcome in a simple decision task. <i>Science, 310</i>, 116–119. Replication: Taya, F., Gupta, S., Farber, I., &amp; Mullette-Gillman, O. A. (2014). Manipulation detection and preference alterations in a choice blindness paradigm. <i>PLoS ONE, 9</i>(9), e108515. Also: Hall, L., Johansson, P., Tärning, B., Sikström, S., &amp; Deutgen, T. (2010). Magic at the marketplace: Choice blindness for the taste of jam and the smell of tea. <i>Cognition</i>.</li>
+        <li>Wiltermuth, S. S., &amp; Heath, C. (2009). Synchrony and cooperation. <i>Psychological Science, 20</i>(1), 1–5. Replication: Schachner, A., &amp; Garvin, C. (2010), as described in Atwood, S., Schachner, A., &amp; Mehr, S. A. (2022). Expectancy effects threaten the inferential validity of synchrony-prosociality research.</li>
+        <li>Tyner, A. H., et al. (2026). SCORE replicability study. <i>Nature, 652</i>, 143–150. Source of the 49% figure. Chambers, C. (2017). <i>The Seven Deadly Sins of Psychology</i>. Princeton University Press.</li>
       </ul>
-      <p>These six are well-known cases chosen for the game: three replicated and three did not. They are not a random sample of psychology.</p>
+      <p>Two of these five replicated. They were chosen to illustrate the reasons in Chambers' chapter on unreliability, so they are not a random sample of psychology.</p>
     </details>
   </footer>
 </div>
@@ -64,77 +65,86 @@ input[type=range]{width:100%;accent-color:var(--hoax)}
 "use strict";
 /* ---------- data ---------- */
 const PAPERS=[
-{id:"pose",tag:"Power pose",
- headline:"Strike a power pose for one minute and your hormones and risk-taking change",
- field:"Social psychology, Psychological Science, 2010",
- claim:"People randomly assigned to hold expansive, \"high-power\" postures took more financial risk than people in contracted, \"low-power\" postures. The study also reported changes in testosterone and cortisol and in how powerful people felt.",
- question:"Did the hormone and risk-taking effects replicate?",
- stats:[["Participants (N)","42"],["Conditions","2 (high-power vs low-power pose)"],["Outcomes tested","Testosterone, cortisol, risk-taking, felt power"],["Published effect size","Not shown on this card"]],
- calc:{kind:"two",n:21,d:0.5,pub:null,note:"The card gives no effect size, so d = 0.5 (medium) is an assumption. N = 42 is about 21 per group."},
- outcome:false,
- verdict:"Did not replicate (hormones, risk-taking)",
- rep:"Ranehill et al. (2015) ran a larger version with N = 200 and an experimenter blind to condition. People still reported feeling more powerful, but there was no effect on hormone levels or on any of the three behavioural tasks. The replication was similar, not identical, to the original, and the original authors pointed to procedure differences. In 2016 the first author publicly said she no longer believes the effects are real.",
- cues:["Only 42 people for four different outcomes","Several outcomes means several chances for one to look significant","The replication had about five times as many participants"]},
-{id:"anchor",tag:"Anchoring",
- headline:"A random number you just saw drags your estimates toward it",
- field:"Judgment and decision making, classic finding",
- claim:"People first judge whether a quantity is higher or lower than an arbitrary \"anchor\" (for example, a city's population), then estimate the quantity. Estimates end up closer to whichever anchor they saw.",
- question:"Did the anchoring effect replicate?",
- stats:[["Original effect size","d = 0.93, 95% CI [0.51, 1.33]"],["Design","Compare estimates after a high anchor vs a low anchor"],["Replication","Many Labs 1: 36 samples in many labs"],["Original N","Not listed on this card"]],
- calc:{kind:"two",n:30,d:0.93,pub:0.93,note:"The original sample size is not listed here, so 30 per group is an assumption. The effect size is the published one."},
- outcome:true,
- verdict:"Replicated, and bigger than the original",
- rep:"In Many Labs 1 (Klein et al., 2014) all four anchoring tasks replicated, with effect sizes from d = 1.17 to d = 2.42, larger than the original d = 0.93.",
- cues:["The confidence interval is far from zero (lower bound 0.51)","A simple manipulation with a large effect","Large effects survive even in small studies"]},
-{id:"bem",tag:"Precognition",
- headline:"Psychologists find evidence that practising words today improves your memory of them yesterday",
- field:"Social and personality psychology, J. Personality and Social Psychology, 2011 (Experiment 9)",
- claim:"Participants saw a list of words and recalled as many as they could. Only afterwards did they practise a random half of the words. The words practised later were recalled better in the earlier test: a \"retroactive\" effect.",
- question:"Did the retroactive recall effect replicate?",
- stats:[["Participants","50"],["Published effect size","d = 0.42 (the largest of the 9 experiments)"],["Context","One of 9 experiments, 8 of which reported significant main effects"],["Design","Within-person comparison of practised vs unpractised words"]],
- calc:{kind:"one",n:50,d:0.42,pub:0.42,note:"Within-person design, so the one-sample test applies. N = 50 and d = 0.42 are the published values."},
- outcome:false,
- verdict:"Did not replicate",
- bayes:{t:-0.97,N:150},
- rep:"Ritchie, Wiseman and French (2012) ran three preregistered replications, each with the same 50 participants as the original. None found an effect. Combined: n = 150, p = .83 (one-tailed).",
- cues:["An extraordinary claim from a modest sample","Eight of nine experiments significant is a very high hit rate","Critics noted the effect size shrank as the number of participants grew, a sign of stopping data collection when results looked good"]},
-{id:"framing",tag:"Framing",
- headline:"Say \"lives saved\" instead of \"lives lost\" and people make different choices",
- field:"Judgment and decision making, classic finding",
- claim:"The same options are described either as gains (people saved) or as losses (people lost). People choose differently depending on the wording, even though the outcomes are identical.",
- question:"Did the gain vs loss framing effect replicate?",
- stats:[["Original effect size","d = 1.13, 95% CI [0.89, 1.37]"],["Design","Same choice, worded as gain vs loss"],["Replication","Many Labs 1: 36 samples"],["Original N","Not listed on this card"]],
- calc:{kind:"two",n:30,d:1.13,pub:1.13,note:"The original sample size is not listed here, so 30 per group is an assumption. The effect size is the published one."},
- outcome:true,
- verdict:"Replicated, but about half the size",
- rep:"Many Labs 1 found the effect clearly present, d = 0.60 [0.53, 0.67]. It replicated, but the effect was about half the original d = 1.13. Published effects tend to be overestimates.",
- cues:["The confidence interval is narrow and far from zero","The replication still shrank by about half","\"Replicated\" and \"as big as published\" are different questions"]},
-{id:"flag",tag:"Flag priming",
- headline:"A glance at the American flag nudges Americans toward conservative views",
- field:"Social psychology, priming",
- claim:"Participants who were briefly exposed to the American flag reported more conservative attitudes than participants who were not.",
- question:"Did the flag priming effect replicate?",
- stats:[["Original effect size","d = 0.50, 95% CI [0.01, 1.00]"],["Design","Brief flag exposure vs a control condition"],["Replication","Many Labs 1: 36 samples"],["Original N","Not listed on this card"]],
- calc:{kind:"two",n:30,d:0.5,pub:0.5,note:"The original sample size is not listed here, so 30 per group is an assumption. The effect size is the published one."},
- outcome:false,
- verdict:"Did not replicate",
- rep:"In Many Labs 1 (Klein et al., 2014) the effect was close to zero (about d = 0.03) and the confidence interval included zero. Together with currency priming, it was one of two effects in that project that did not replicate.",
- cues:["The confidence interval nearly touches zero (lower bound 0.01)","A tiny, subtle cue predicting a large shift in attitudes","Subtle priming effects have failed to replicate more often than others"]},
-{id:"sunk",tag:"Sunk cost",
- headline:"The more you paid, the harder it is to walk away, even when the money is gone",
- field:"Judgment and decision making, classic finding",
- claim:"People who have already invested money or effort in something are more likely to keep going with it, even though the investment cannot be recovered.",
- question:"Did the sunk cost effect replicate?",
- stats:[["Original effect size","d = 0.23, 95% CI [0.04, 0.50]"],["Design","Same decision, with vs without money already spent"],["Replication","Many Labs 1: 36 samples"],["Original N","Not listed on this card"]],
- calc:{kind:"two",n:30,d:0.23,pub:0.23,note:"The original sample size is not listed here, so 30 per group is an assumption. The effect size is the published one."},
+{id:"hsee",tag:"Gifts",
+ title:"Less is better: When low-value options are valued more highly than high-value options",
+ cite:"Hsee, C. K. (1998). Journal of Behavioral Decision Making, 11(2), 107–121.",
+ reveals:[
+  {h:"The claim",p:["Giving a cheaper gift can make you seem more generous."]},
+  {h:"The original finding",p:["People who judged someone giving a $45 scarf rated that giver as more generous than people who judged someone giving a $55 coat."],
+   stats:[["Participants (N)","83"],["Effect size","d = 0.69, 95% CI [0.24, 1.13]"],["Significance","p = .002"]]},
+  {h:"The design",p:["Each participant evaluated only one gift, together with the price range for that kind of gift: scarves in the store ran from $5 to $50, coats from $50 to $500. So the scarf was expensive for a scarf, and the coat was cheap for a coat.","Do the design and the evidence support the claim? Use the power check below."]}],
+ calc:{kind:"two",n:42,d:0.69,pub:0.69,note:"N = 83 in total is about 42 per group. The effect size is the published one."},
  outcome:true,
  verdict:"Replicated",
- rep:"Many Labs 1 found d = 0.27 [0.20, 0.34], almost exactly the original size. A small effect with a shaky-looking interval turned out to be real. Not every fragile-looking result fails.",
- cues:["Small effect and an interval close to zero looked fragile","It replicated anyway, so these cues raise risk without deciding the outcome","The replication interval was much narrower"]}
+ rep:"Many Labs 2 (Klein et al., 2018) re-ran the scarf-versus-coat experiment in 7,646 participants and found the effect: d = 0.78, 95% CI [0.74, 0.83], slightly larger than the original d = 0.69. A separate preregistered close replication of three studies from the same paper (Vonasch et al., 2023; N = 403) also supported the less-is-better effect.",
+ lesson:"What a solid study looks like",
+ learn:"A clear manipulation, a decent sample for the effect size, and an interval that stays away from zero. Not every published finding is shaky.",
+ cues:["The 95% interval [0.24, 1.13] is wide, but it excludes zero","An effect of about d = 0.7 can be found with roughly 40 people per group","A simple between-person manipulation with no extra moving parts"]},
+{id:"kay",tag:"Priming",
+ title:"The perceptual push: The interplay of implicit cues and explicit situational construals on behavioral intentions in the Prisoner's Dilemma",
+ cite:"Kay, A. C., & Ross, L. (2003). Journal of Experimental Social Psychology, 39(6), 634–643.",
+ reveals:[
+  {h:"The claim",p:["People who are subtly reminded of cooperation behave more cooperatively, especially when they have first thought about the meaning of the situation. (The Prisoner's Dilemma is a game in which two players can either cooperate or compete.)"]},
+  {h:"The original finding",p:["The original study found a statistically significant interaction between the prime (cooperative vs competitive reminders) and task order (thinking about how to interpret the game before or after saying how you would act). The priming effect was stronger when people had interpreted the situation first."],
+   stats:[["Participants (N)","56, spread over four conditions"],["Reported result","Significant interaction"]]},
+  {h:"The design",p:["A 2 × 2 design: prime (cooperative vs competitive) × task order (before vs after). 56 participants over four conditions is about 14 per condition.","An interaction asks whether one effect differs between conditions, and that takes more participants than a simple effect. Use the power check below."]}],
+ calc:{kind:"int",n:56,d:0.5,pub:null,note:"N = 56 in total, about 14 per condition. The interaction size is how much bigger the priming effect is in one task order than in the other, in standard-deviation units. The card does not give it, so 0.5 is an assumption. Try other values."},
+ outcome:false,
+ verdict:"Did not replicate",
+ rep:"Belaus, Reyna and Freidin (2018) ran a close replication of the same 2 × 2 design with 346 participants, more than six times the original sample, designed for 95% power. The interaction was not significant: F(1, 340) = 0.310, p = .578. A second replication with monetary incentives also found no evidence for the original effect. The authors note the original materials were not available, but concluded their results question the existence of the original finding.",
+ lesson:"Chambers' reason 2: lack of power",
+ learn:"A significant interaction in a small study is weak evidence. Interactions need much larger samples than simple effects, and a small study can only reach p < .05 if it happens to overestimate the effect.",
+ cues:["About 14 people per condition for an interaction","With that sample, only a very large observed interaction can reach p < .05","The replication had 346 participants and found nothing"]},
+{id:"anchor",tag:"Subliminal numbers",
+ title:"Subliminal anchoring: Judgmental consequences and underlying mechanisms",
+ cite:"Mussweiler, T., & Englich, B. (2005). Organizational Behavior and Human Decision Processes, 98, 133–143.",
+ reveals:[
+  {h:"The claim",p:["Numbers flashed so briefly that you cannot consciously see them still bias your estimates. People who saw a high hidden number should estimate the price of a car as higher than people who saw a low one. That is, subliminal anchoring exists."]},
+  {h:"The original finding",p:["Participants who were shown the high anchor estimated the car price higher than participants shown the low anchor."],
+   stats:[["High anchor","Mean estimate 21,219 Euro"],["Low anchor","Mean estimate 17,150 Euro"],["Test","t(39) = 2.02, p < .05, r = .31"]]},
+  {h:"The statistical claim: were the numbers really subliminal?",p:["The authors also tested whether participants could see the numbers. The remaining participants correctly identified on average 5.05 of 10 numbers (SD = 1.69). The authors report that this does not differ from chance, t(40) = 0.19, p > .80, and conclude, together with a debriefing, that the numbers were indeed subliminal.","Is that conclusion justified? Use the power check below: how often would this test miss a small ability to see the numbers?"]}],
+ calc:{kind:"one",n:41,d:0.3,pub:null,note:"This is the test used to claim the numbers were invisible: do participants identify more than chance (5 of 10)? n = 41. The size of a real above-chance ability is unknown, so d = 0.3 is an assumption. Try other values."},
+ outcome:false,
+ verdict:"Did not replicate (neither the anchoring nor the null result)",
+ rep:"Röseler et al. (2021) ran two close, preregistered replications. In Study 1 (N = 165, power above 99.9% for the original d = 0.69) the high-anchor group did not estimate higher; if anything the difference went the other way, t(135) = −0.96, d = −0.15. Pooled with the original studies the effect was d = 0.12. The detection check did not replicate either: participants identified more than 5 of 10 numbers (M = 5.73, SD = 1.66), t(164) = 5.63, p < .001, so the numbers were not subliminal for everyone. The replication team also reported that the original materials were no longer available.",
+ lesson:"Chambers' reason 4: statistical fallacies",
+ learn:"Failing to find a significant difference is not evidence that there is none. To claim the numbers were invisible, you need evidence for absence, such as an equivalence test or a Bayes factor, not just p > .05.",
+ cues:["The original p-values were borderline (.041 and .050 in the two studies)","A non-significant detection test with 41 people was used to prove the numbers were invisible","The original materials could not be obtained, which makes a close replication harder"]},
+{id:"choice",tag:"Faces",
+ title:"Failure to Detect Mismatches Between Intention and Outcome in a Simple Decision Task",
+ cite:"Johansson, P., Hall, L., Sikström, S., & Olsson, A. (2005). Science, 310(5745), 116–119.",
+ reveals:[
+  {h:"The claim",p:["People can fail to notice when the option they chose is secretly swapped for the one they rejected, and will even explain why they “chose” it. Participants picked the more attractive face from a pair. On some trials the experimenter secretly handed over the other face and asked them to explain their choice."]},
+  {h:"The original finding",p:["Most swaps went unnoticed."],
+   stats:[["Participants (N)","120 (70 women); 2 removed, 118 analysed"],["Design","15 pairs of faces, 3 secretly swapped per person"],["Noticed on the spot","46 of 354 swapped trials (13%)"],["Noticed in any way","No more than 26% of swapped trials"]]},
+  {h:"The method",p:["The swap relied on a manual double-card trick performed by the experimenter. Two participants were removed because they saw how the trick worked, due to flawed presentations. The swapped trials were always trials 7, 10 and 14. All stimuli were grayscale photographs of women's faces. A swap counted as detected only if the participant spontaneously said something was wrong.","Do these weaknesses make the result unlikely to replicate? Use the precision check below."]}],
+ calc:{kind:"prop",n:354,p:13,note:"How precisely do the original numbers pin down the true detection rate? Start from the original (13% of 354 swapped trials), then try a smaller study."},
+ outcome:true,
+ verdict:"Replicated, with a different method",
+ rep:"Taya et al. (2014) used a computerised version instead of the card trick, with a Singaporean sample. With 32 participants and 160 swapped trials, 16.9% (27 trials) were noticed on the spot, consistent with the original 13%. The authors describe it as replicating choice blindness, though they changed the procedure (computerised presentation, typed explanations), so it is not a pure replication. Other teams have found the same pattern with other stimuli: in a study with jam and tea (Hall et al., 2010), no more than a third of swapped trials were detected.",
+ lesson:"A tricky one: looks fragile, but replicates",
+ learn:"A surprising result with some methodological weak spots can still be real. A different team, a different method and a different sample found the same thing. Weak spots raise the risk; they do not decide the outcome.",
+ cues:["A manual card trick is hard to repeat exactly, yet the effect did not depend on it","The replication used a different method, sample and country","Surprising does not mean fragile"]},
+{id:"sync",tag:"Synchrony",
+ title:"Synchrony and cooperation",
+ cite:"Wiltermuth, S. S., & Heath, C. (2009). Psychological Science, 20(1), 1–5.",
+ reveals:[
+  {h:"The claim",p:["Acting in sync with other people makes you more cooperative. People who sang and moved together in time should contribute more tokens to a shared account than people who did the same out of sync."]},
+  {h:"The original report",p:["The paper reports three experiments, all with more cooperation after synchrony. In Experiment 3, groups of three took part in a public-goods game: in each of five rounds, every person had 10 tokens to put in a shared group account or keep in a private account.","Can you tell from the methods whether the experimenters were blind to the condition and to the hypothesis? Look at what the report says, and at what it leaves out."],
+   stats:[["Experiment 3","105 participants, in groups of three"],["Conditions","Four, including synchronous and asynchronous singing and moving"],["Measure","Tokens put in the shared account"],["Experimenter blinding","The report does not say"]]},
+  {h:"The test",p:["Schachner and Garvin (2010) re-ran the Experiment 3 manipulation twice, this time with experimenters who did not know which condition people were in.","If the experimenters are blind to the condition, will synchrony still increase cooperation?"]}],
+ calc:null,
+ outcome:false,
+ verdict:"Did not replicate with blind experimenters",
+ rep:"With experimenters who were naive to the condition, Schachner and Garvin (2010) found that synchrony did not increase cooperation (nor conformity, trust, similarity or feeling of being on the same team). That makes experimenter expectancy a plausible concern, but the result alone cannot show that expectancy caused the original effect. A later review (Atwood, Schachner & Mehr, 2022) found that most published synchrony studies do not adequately control for experimenter bias, and that several independent replications with added controls failed to find the original effects.",
+ lesson:"Chambers' reason 3: failure to disclose methods",
+ learn:"A replication that adds blinding tests whether an effect holds under that control. When the result changes, it raises questions about the original finding, but more evidence is needed to know why. A methods section that leaves out blinding makes that question impossible to answer from the paper alone.",
+ cues:["The report does not say whether experimenters knew the condition","Cooperation was a subtle behavioural outcome that experimenter expectations could nudge","Careful readers can only ask these questions if the methods are written down"],
+ qs:[null,null,"If the experimenters are blind to the condition, will synchrony still increase cooperation?"]}
 ];
 
-/* Paper order: the Bayesian twist (precognition) is the 4th paper */
-const ORDER=["pose","anchor","framing","bem","flag","sunk"];
+/* Paper order: the two that replicated are not both last */
+const ORDER=["hsee","kay","anchor","choice","sync"];
 PAPERS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 
 /* ---------- pure functions ---------- */
@@ -168,16 +178,20 @@ function chipsUsed(bs,upto){let u=0;for(let i=0;i<upto;i++)u+=(bs[i]&&bs[i].n)||
 const fmt=n=>(n>0?"+":"")+n;
 function Phi(x){const t=1/(1+0.2316419*Math.abs(x));const d=0.3989422804014327*Math.exp(-x*x/2);let p=d*t*(0.31938153+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return x>0?1-p:p;}
 function qt975(df){const z=1.959964;return z+(Math.pow(z,3)+z)/(4*df)+(5*Math.pow(z,5)+16*Math.pow(z,3)+3*z)/(96*df*df);}
-function power(n,d,kind){const df=kind==="one"?n-1:2*n-2;const delta=kind==="one"?d*Math.sqrt(n):d*Math.sqrt(n/2);const t=qt975(df);const up=x=>Phi((x*(1-1/(4*df))-t)/Math.sqrt(1+t*t/(2*df)));return up(Math.abs(delta))+up(-Math.abs(delta));}
-function requiredN(d,kind,target){for(let n=3;n<=5000;n++){if(power(n,d,kind)>=target)return n;}return null;}
+function dfOf(n,kind){return kind==="one"?n-1:kind==="int"?n-4:2*n-2;}
+function deltaOf(n,d,kind){return kind==="one"?d*Math.sqrt(n):kind==="int"?d*Math.sqrt(n/4)/2:d*Math.sqrt(n/2);}
+function minDetectable(n,kind){return qt975(dfOf(n,kind))/deltaOf(n,1,kind);}
+function wilson(x,n){const z=1.959964,p=x/n,dd=1+z*z/n,c=(p+z*z/(2*n))/dd,w=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/dd;return[c-w,c+w];}
+function power(n,d,kind){const df=dfOf(n,kind);const delta=deltaOf(n,d,kind);const t=qt975(df);const up=x=>Phi((x*(1-1/(4*df))-t)/Math.sqrt(1+t*t/(2*df)));return up(Math.abs(delta))+up(-Math.abs(delta));}
+function requiredN(d,kind,target){for(let n=(kind==="int"?8:3);n<=5000;n++){if(power(n,d,kind)>=target)return n;}return null;}
 const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 
 /* ---------- state ---------- */
-const KEY="headline-or-hoax-v2";
+const KEY="headline-or-hoax-v3";
 let S=null;
 const PL_DEFAULT="https://github.com/JoaquinDellarossa/Pips_project";
 function safePL(){return (S&&typeof S.plink==="string"&&/^https:\/\//.test(S.plink))?S.plink:PL_DEFAULT;}
-function fresh(){return{screen:"setup",teams:["Team 1"],pi:0,st:0,cur:[{side:null,n:0}],bets:{},rev:{},plink:PL_DEFAULT,board:false};}
+function fresh(){return{screen:"setup",teams:["Team 1"],pi:0,st:-1,cur:[{side:null,n:0}],bets:{},rev:{},plink:PL_DEFAULT,board:false};}
 function blankCur(){return S.teams.map(()=>({side:null,n:0}));}
 function standings(){return S.teams.map((name,t)=>{let tot=0,n=0;PAPERS.forEach((P,pi)=>{if(S.rev[pi]&&S.bets[pi]){tot+=paperNet(S.bets[pi][t],P.outcome);n++;}});return{name,tot,n};}).sort((a,b)=>b.tot-a.tot);}
 function viewBoard(){
@@ -208,18 +222,19 @@ function viewSetup(){
   mount(
     h("section",{class:"card"},
       h("h2",{text:"How to play"}),
-      h("p",{text:"You will see six real psychology findings, one at a time. For each, you get 10 chips. Spread them over three bets as the evidence comes in, on REAL (a later, larger study found the same result) or HOAX (it did not)."}),
+      h("p",{text:"You will see five real psychology findings, one at a time. Each starts with only the title of the original paper and no bet. Then the evidence is revealed in three steps, with a bet after each. For each paper you get 10 chips to spread over the three bets, on REAL (a later study found the same result) or HOAX (it did not)."}),
       h("div",{class:"steps"},
-        h("div",null,h("b",{text:"1  Headline"}),h("span",{class:"muted",text:"Only the claim and the field. Bet a few chips, or save them."})),
-        h("div",null,h("b",{text:"2  The numbers"}),h("span",{class:"muted",text:"Sample size, effect size and confidence interval appear. Add chips, or bet the other way."})),
-        h("div",null,h("b",{text:"3  Power check"}),h("span",{class:"muted",text:"Calculate the power yourself. Your final chips count triple."}))),
+        h("div",null,h("b",{text:"0  Title"}),h("span",{class:"muted",text:"Only the title of the original paper. No bet yet."})),
+        h("div",null,h("b",{text:"1  The claim"}),h("span",{class:"muted",text:"What the paper says. Bet a few chips, or save them. Chips count ×1."})),
+        h("div",null,h("b",{text:"2  The finding"}),h("span",{class:"muted",text:"What the original study found, with numbers. Add chips, or bet the other way. Chips count ×2."})),
+        h("div",null,h("b",{text:"3  The method"}),h("span",{class:"muted",text:"How it was done, with a tool to calculate power or precision. Your final chips count ×3."}))),
       h("p",{class:"small muted",style:"margin-top:14px",text:"Scoring: a chip on the right side wins a chip and a chip on the wrong side loses one. Chips in later bets count more: ×1 in the first bet, ×2 in the second and ×3 in the final bet. Betting one way early and the other way later means one of those bets loses, so changing your mind costs chips. Chips you keep are safe. The team with the most chips at the end wins."}),
-      h("p",{class:"small muted",text:"For scale: in the SCORE project (Tyner et al., 2026), 49% of 164 tested papers replicated. Here, 3 of the 6 did."})),
+      h("p",{class:"small muted",text:"For scale: in the SCORE project (Tyner et al., 2026), 49% of 164 tested papers replicated. Here, 2 of the 5 did."})),
     h("section",{class:"card"},
       h("h2",{text:"Teams"}),
       h("div",{class:"row",style:"align-items:center"},h("label",{for:"tcount",class:"muted",text:"How many teams?"}),count,hint),
       list,
-      h("label",{for:"plink",class:"small muted",style:"display:block;margin-top:14px",text:"PowerLab link for the power-check step (paste the web address if it is hosted online)"}),plIn,
+      h("label",{for:"plink",class:"small muted",style:"display:block;margin-top:14px",text:"PowerLab link for the power-check step (papers 1 to 3) (paste the web address if it is hosted online)"}),plIn,
       h("div",{class:"row",style:"margin-top:16px"},
         h("button",{class:"btn",onclick:()=>{const pl=plIn.value.trim();S=fresh();S.plink=/^https:\/\//.test(pl)?pl:PL_DEFAULT;S.teams=names.map((n,i)=>n.trim()||"Team "+(i+1));S.cur=blankCur();S.screen="play";ensureBets(0);save();render();},text:"Start the game"}))));
 }
@@ -245,27 +260,36 @@ function rackResult(t,o){
 function viewPlay(){
   const P=PAPERS[S.pi];ensureBets(S.pi);
   const revealed=!!S.rev[S.pi];
+  const shown=revealed?3:Math.max(0,S.st+1);
   const prog=h("ol",{class:"prog","aria-label":"Papers"},PAPERS.map((q,i)=>{
     const done=!!S.rev[i];const cls=(i===S.pi?"now ":"")+(done?(q.outcome?"real":"hoax"):"");
-    return h("li",{class:cls,title:q.tag,"aria-current":i===S.pi?"step":null},h("span",{text:String(i+1)}));}));
+    return h("li",{class:cls,"aria-current":i===S.pi?"step":null},h("span",{text:String(i+1)}));}));
   const paper=h("section",{class:"card paper"},
     h("div",{class:"row",style:"justify-content:space-between;align-items:baseline"},h("h3",{text:"Paper "+(S.pi+1)+" of "+PAPERS.length}),h("span",{class:"tag",text:P.tag})),
-    h("p",{class:"hl",text:P.headline}),
-    h("p",{class:"muted small",text:P.field}),
-    h("p",{text:P.claim}));
+    h("p",{class:"hl ttl",text:P.title}),
+    h("p",{class:"muted small",text:P.cite}));
   const nodes=[h("div",{class:"row",style:"justify-content:space-between;align-items:center;margin-bottom:16px"},prog,h("button",{class:"btn ghost",onclick:()=>{S.board=true;save();render();},text:"Big-screen standings"})),paper];
-  if(S.st>=1||revealed){
-    nodes.push(h("section",{class:"card"},h("h3",{text:"The numbers"}),
-      h("dl",{class:"stats"},P.stats.map(r=>[h("dt",{text:r[0]}),h("dd",{text:r[1]})]))));
+  if(S.st<0&&!revealed){
+    nodes.push(h("section",{class:"card"},h("h3",{text:"No bets yet"}),
+      h("p",{text:"This is the title of a published paper. Does it sound like something that holds up? You will not bet on it yet. Evidence arrives in three steps, with a bet after each."}),
+      h("div",{class:"row",style:"margin-top:6px"},h("button",{class:"btn",onclick:()=>{S.st=0;save();render();},text:"Reveal 1: the claim"}))));
+    mount(...nodes);return;
   }
-  if(S.st>=2||revealed){nodes.push(powerCard(P));}
+  for(let i=0;i<shown;i++){
+    const R=P.reveals[i];
+    nodes.push(h("section",{class:"card reveal"+(i===shown-1&&!revealed?" new":"")},
+      h("h3",{text:"Reveal "+(i+1)+" of 3 · "+R.h}),
+      R.p.map(t=>h("p",{text:t})),
+      R.stats?h("dl",{class:"stats"},R.stats.map(r=>[h("dt",{text:r[0]}),h("dd",{text:r[1]})])):null));
+    if(i===2&&P.calc)nodes.push(P.calc.kind==="prop"?propCard(P):powerCard(P));
+  }
   if(!revealed){nodes.push(betCard(P));}
   else{nodes.push(resultCard(P));}
   mount(...nodes);
 }
 function betCard(P){
-  const stageNames=["Bet 1 of 3: headline only (chips count ×1)","Bet 2 of 3: with the numbers (chips count ×2)","Final bet: after the power check (chips count ×3)"];
-  const btnText=["Lock bets and show the numbers","Lock bets and open the power check","Lock final bets and reveal"];
+  const stageNames=["Bet 1 of 3: after the claim (chips count ×1)","Bet 2 of 3: after the original finding (chips count ×2)","Final bet: after the method check (chips count ×3)"];
+  const btnText=["Lock bets and show the original finding","Lock bets and show the method","Lock final bets and reveal the result"];
   const rows=S.teams.map((name,t)=>{
     const left=CHIPS-chipsUsed(S.bets[S.pi][t],S.st);
     const c=S.cur[t];if(c.n>left)c.n=left;
@@ -290,7 +314,7 @@ function betCard(P){
       h("div",{class:"ctl"},bR,bH,minus,nOut,plus));
   });
   return h("section",{class:"card"},h("h3",{text:stageNames[S.st]}),
-    h("p",{class:"q",text:P.question}),
+    h("p",{class:"q",text:(P.qs&&P.qs[S.st])||"Did this finding replicate when it was tested again?"}),
     h("p",{class:"small muted",text:"Put chips on REAL (it replicated) or HOAX (it did not). Chips you do not bet stay safe. Chips from earlier bets are already on the table."}),
     h("div",{class:"bets"},rows),
     h("p",{class:"warn small",id:"betmsg",role:"alert"}),
@@ -306,7 +330,7 @@ function lock(){
   save();render();
 }
 function nextPaper(){
-  if(S.pi<PAPERS.length-1){S.pi++;S.st=0;S.cur=blankCur();ensureBets(S.pi);}else{S.screen="final";}
+  if(S.pi<PAPERS.length-1){S.pi++;S.st=-1;S.cur=blankCur();ensureBets(S.pi);}else{S.screen="final";}
   save();render();
 }
 function betCell(b,st,o){
@@ -321,7 +345,9 @@ function resultCard(P){
     h("div",{class:"stamp",text:o?"REAL":"HOAX"}),
     h("h2",{text:P.verdict}),
     h("p",{text:P.rep}),
-    h("h3",{style:"margin-top:14px",text:"What the numbers hinted"}),
+    h("p",{class:"lesson",text:P.lesson}),
+    h("p",{text:P.learn}),
+    h("h3",{style:"margin-top:14px",text:"What to notice in hindsight"}),
     h("ul",null,P.cues.map(c=>h("li",{text:c}))),
     P.bayes?bayesBlock(P.bayes):null,
     h("h3",{style:"margin-top:14px",text:"Your chips"}),
@@ -329,39 +355,70 @@ function resultCard(P){
     h("p",{class:"small muted",text:"✓ won, ✕ lost, faded gold = kept. Chips with a single gold ring were in bet 2 and count ×2. Chips with a double ring were in the final bet and count ×3."}),
     h("h3",{style:"margin-top:14px",text:"Your bets"}),
     h("div",{class:"scroll"},h("table",null,
-      h("thead",null,h("tr",null,h("th",{text:"Team"}),h("th",{text:"Bet 1"}),h("th",{text:"Bet 2"}),h("th",{text:"Final bet"}),h("th",{text:"Net chips"}))),
+      h("thead",null,h("tr",null,h("th",{text:"Team"}),h("th",{text:"Bet 1 (claim)"}),h("th",{text:"Bet 2 (finding)"}),h("th",{text:"Final bet (method)"}),h("th",{text:"Net chips"}))),
       h("tbody",null,rows))),
     h("div",{class:"row",style:"margin-top:14px"},h("button",{class:"btn",onclick:nextPaper,text:S.pi<PAPERS.length-1?"Next paper":"See final scores"})));
 }
 
 /* ---------- power card ---------- */
+const PK={
+  two:{lab:"Two groups (n per group)",max:200,eff:"True effect size (Cohen's d)",unit:"d",nTxt:n=>"n = "+n+" per group",who:"per group"},
+  one:{lab:"One group, against chance or within-person (n)",max:200,eff:"True effect size (Cohen's d)",unit:"d",nTxt:n=>"n = "+n,who:"participants"},
+  int:{lab:"2 × 2 interaction (total N)",max:400,eff:"Interaction size: how much one effect differs from the other, in SD",unit:"SD",nTxt:n=>"N = "+n+" in total ("+(Math.round(n/4*10)/10)+" per condition)",who:"participants in total"}
+};
 function powerCard(P){
   const c=P.calc;let kind=c.kind,n=c.n,d=c.d;
   const pOut=h("div",{class:"pw-num"});const bar=h("div",{class:"pw-bar"},h("i"),h("u"));
   const info=h("p",{class:"small"});
-  const nS=h("input",{type:"range",id:"pn",min:"5",max:"200",step:"1",value:n});
+  const nS=h("input",{type:"range",id:"pn",min:kind==="int"?"8":"5",max:String(PK[kind].max),step:"1",value:n});
   const dS=h("input",{type:"range",id:"pd",min:"0.05",max:"1.5",step:"0.01",value:d});
   const nL=h("output",{for:"pn"});const dL=h("output",{for:"pd"});
-  const kindSel=h("select",{id:"pk",onchange:e=>{kind=e.target.value;upd();}},h("option",{value:"two",selected:kind==="two",text:"Two groups (n per group)"}),h("option",{value:"one",selected:kind==="one",text:"One group, within-person (n)"}));
+  const dLab=h("label",{for:"pd",class:"small muted",text:PK[kind].eff});
+  const kindSel=h("select",{id:"pk",onchange:e=>{kind=e.target.value;nS.min=kind==="int"?"8":"5";nS.max=String(PK[kind].max);if(+nS.value>PK[kind].max)nS.value=PK[kind].max;if(+nS.value<+nS.min)nS.value=nS.min;dLab.textContent=PK[kind].eff;upd();}},
+    Object.keys(PK).map(k=>h("option",{value:k,selected:k===kind,text:PK[k].lab})));
   function upd(){
-    n=+nS.value;d=+dS.value;const pw=power(n,d,kind);
-    nL.textContent="n = "+n;dL.textContent="d = "+d.toFixed(2);
+    n=+nS.value;d=+dS.value;const pw=power(n,d,kind);const K=PK[kind];
+    const fe=v=>K.unit==="d"?"d = "+v.toFixed(2):v.toFixed(2)+" SD";
+    nL.textContent=K.nTxt(n);dL.textContent=fe(d);
     pOut.textContent="Power "+Math.round(pw*100)+"%";
     bar.firstChild.style.width=(pw*100)+"%";bar.lastChild.style.left="80%";
-    const need=requiredN(d,kind,0.8);
-    info.textContent="If a real effect of d = "+d.toFixed(2)+" exists, a study with "+(kind==="one"?"":"")+n+(kind==="one"?" participants":" per group")+" detects it "+Math.round(pw*100)+"% of the time. To reach 80% power you would need about "+(need?need:"more than 5,000")+(kind==="one"?" participants.":" per group.");
+    const need=requiredN(d,kind,0.8);const minE=minDetectable(n,kind);
+    info.textContent="If a real effect of "+fe(d)+" exists, a study with "+K.nTxt(n)+" detects it "+Math.round(pw*100)+"% of the time. To reach 80% power you would need about "+(need?need:"more than 5,000")+" "+K.who+". With this sample, only an observed effect of at least "+fe(minE)+" would reach p < .05.";
   }
   nS.addEventListener("input",upd);dS.addEventListener("input",upd);
   const wrap=h("section",{class:"card"},h("h3",{text:"Power check"}),
     h("p",{class:"small muted",text:c.note}),
     h("div",{class:"row",style:"align-items:center;margin-bottom:8px"},h("label",{for:"pk",class:"muted small",text:"Design"}),kindSel),
-    h("div",{class:"pwgrid"},h("div",null,h("label",{for:"pn",class:"small muted",text:"Sample size"}),nS,nL),h("div",null,h("label",{for:"pd",class:"small muted",text:"True effect size (Cohen's d)"}),dS,dL)),
+    h("div",{class:"pwgrid"},h("div",null,h("label",{for:"pn",class:"small muted",text:"Sample size"}),nS,nL),h("div",null,dLab,dS,dL)),
     h("div",{class:"row",style:"margin:6px 0 10px"},
       c.pub?h("button",{class:"btn ghost",onclick:()=>{dS.value=Math.max(0.05,+(c.pub/2).toFixed(2));upd();},text:"Try half the published effect"}):null,
-      h("button",{class:"btn ghost",onclick:()=>{nS.value=c.n;dS.value=c.d;kind=c.kind;kindSel.value=c.kind;upd();},text:"Reset"})),
+      h("button",{class:"btn ghost",onclick:()=>{kind=c.kind;kindSel.value=c.kind;nS.min=kind==="int"?"8":"5";nS.max=String(PK[kind].max);nS.value=c.n;dS.value=c.d;dLab.textContent=PK[kind].eff;upd();},text:"Reset"})),
     pOut,bar,h("div",{class:"small muted",style:"text-align:right",text:"line = 80% target"}),info,
-    h("p",{class:"small muted",text:"This is an approximation. Now open PowerLab for the exact numbers and the sampling distributions, enter this paper's values, and come back to place your final bet."}),
+    h("p",{class:"small muted",text:"This is an approximation. Open PowerLab for exact numbers and sampling distributions, enter this paper's values, and come back to place your final bet."}),
     h("a",{class:"btn",href:safePL(),target:"_blank",rel:"noopener",text:"Open PowerLab"}));
+  upd();return wrap;
+}
+/* Precision card for a proportion (choice blindness): Wilson 95% interval */
+function propCard(P){
+  const c=P.calc;let n=c.n,p=c.p;
+  const nS=h("input",{type:"range",id:"qn",min:"20",max:"600",step:"1",value:n});
+  const pS=h("input",{type:"range",id:"qp",min:"1",max:"60",step:"0.5",value:p});
+  const nL=h("output",{for:"qn"});const pL=h("output",{for:"qp"});
+  const out=h("div",{class:"pw-num"});const info=h("p",{class:"small"});
+  const bar=h("div",{class:"ci-bar"},h("i"),h("b"));
+  function upd(){
+    n=+nS.value;p=+pS.value;const x=Math.round(p/100*n);const ci=wilson(x,n);
+    nL.textContent=n+" swapped trials";pL.textContent=p.toFixed(1)+"% noticed";
+    out.textContent="95% interval: "+(ci[0]*100).toFixed(1)+"% to "+(ci[1]*100).toFixed(1)+"%";
+    const i=bar.firstChild,b=bar.lastChild;i.style.left=(ci[0]*100/60*100)+"%";i.style.width=((ci[1]-ci[0])*100/60*100)+"%";b.style.left=(x/n*100/60*100)+"%";
+    info.textContent=x+" of "+n+" swapped trials noticed ("+(x/n*100).toFixed(1)+"%). The true detection rate could plausibly lie anywhere in the interval, and a study with fewer swapped trials gives a wider interval. A replication does not have to land on exactly "+c.p+"%.";
+  }
+  nS.addEventListener("input",upd);pS.addEventListener("input",upd);
+  const wrap=h("section",{class:"card"},h("h3",{text:"Precision check"}),
+    h("p",{class:"small muted",text:c.note}),
+    h("div",{class:"pwgrid"},h("div",null,h("label",{for:"qn",class:"small muted",text:"Number of swapped trials"}),nS,nL),h("div",null,h("label",{for:"qp",class:"small muted",text:"Share noticed on the spot"}),pS,pL)),
+    h("div",{class:"row",style:"margin:6px 0 10px"},h("button",{class:"btn ghost",onclick:()=>{nS.value=c.n;pS.value=c.p;upd();},text:"Reset to the original"})),
+    out,bar,h("div",{class:"small muted",style:"display:flex;justify-content:space-between"},h("span",{text:"0%"}),h("span",{text:"60%"})),info);
   upd();return wrap;
 }
 
@@ -370,7 +427,7 @@ function viewFinal(){
   const T=S.teams;
   const rows=T.map((name,t)=>{let tot=0,gain=0,loss=0;PAPERS.forEach((P,pi)=>{const b=S.bets[pi]&&S.bets[pi][t];if(b)b.forEach((x,st)=>{const n=betNet(x,st,P.outcome);tot+=n;if(n>0)gain+=n;else loss-=n;});});return{name,tot,gain,loss};}).sort((a,b)=>b.tot-a.tot);
   const acc=[0,1,2].map(st=>{let right=0,all=0;PAPERS.forEach((P,pi)=>T.forEach((_,t)=>{const b=S.bets[pi][t][st];if(b&&b.n){all+=b.n;if(won(b.side,P.outcome))right+=b.n;}}));return all?right/all*100:null;});
-  const stageLabels=["Bet 1: headline only","Bet 2: with the numbers","Final bet: with the power check"];
+  const stageLabels=["Bet 1: after the claim","Bet 2: after the original finding","Final bet: after the method check"];
   const diff=(acc[0]!=null&&acc[2]!=null)?acc[2]-acc[0]:null;
   const bars=h("div",{class:"bars"},acc.map((v,i)=>h("div",{class:"barrow"},h("span",{class:"small",text:stageLabels[i]}),h("div",{class:"track"},h("i",{style:"width:"+Math.max(2,v==null?0:v)+"%"})),h("b",{text:v==null?"no bets":Math.round(v)+"% right"}))));
   const share=(pi,st)=>{let r=0,hh=0;T.forEach((_,t)=>{const b=S.bets[pi][t][st];if(b&&b.n){if(b.side==="R")r+=b.n;else hh+=b.n;}});return(r+hh)?Math.round(r/(r+hh)*100)+"%":"no bets";};
@@ -379,16 +436,17 @@ function viewFinal(){
     h("section",{class:"card"},h("h2",{text:"Final scores"}),
       h("ol",{class:"lb"},rows.map((r,i)=>h("li",null,h("span",{class:"rk",text:String(i+1)}),h("span",{class:"nm",text:r.name}),h("span",{class:"sc",text:fmt(r.tot)+" chips"}),h("span",{class:"small muted",text:"won "+r.gain+", lost "+r.loss+" (chips count ×1, ×2, ×3 by bet)"}))))),
     h("section",{class:"card"},h("h2",{text:"Did more evidence help?"}),
-      h("p",{class:"muted small",text:"Share of all chips that were on the right side, across "+T.length+(T.length===1?" team":" teams")+" and all six papers."}),bars,
-      h("p",{text:diff==null?"Not enough bets to compare.":diff>5?"The numbers and the power check moved chips toward the right side by "+Math.round(diff)+" percentage points. Sample size, effect size and confidence intervals carry real information about which findings will hold up.":diff<-5?"The extra evidence moved chips toward the wrong side by "+Math.round(-diff)+" percentage points. With only six papers that can happen: the cues raise or lower risk, but they do not decide the outcome.":"The extra evidence barely changed where the chips went. With only six papers that is not unusual: the cues shift the odds but do not decide the outcome."})),
+      h("p",{class:"muted small",text:"Share of all chips that were on the right side, across "+T.length+(T.length===1?" team":" teams")+" and all five papers."}),bars,
+      h("p",{text:diff==null?"Not enough bets to compare.":diff>5?"The extra evidence moved chips toward the right side by "+Math.round(diff)+" percentage points. Sample sizes, effect sizes and methods sections carry real information about which findings will hold up.":diff<-5?"The extra evidence moved chips toward the wrong side by "+Math.round(-diff)+" percentage points. With only five papers that can happen: the cues raise or lower risk, but they do not decide the outcome.":"The extra evidence barely changed where the chips went. With only five papers that is not unusual: the cues shift the odds but do not decide the outcome."})),
     h("section",{class:"card"},h("h2",{text:"The room's bets"}),
       h("div",{class:"scroll"},h("table",null,h("thead",null,h("tr",null,h("th",{text:"Paper"}),h("th",{text:"Chips on REAL, bet 1"}),h("th",{text:"Chips on REAL, final bet"}),h("th",{text:"What happened"}))),h("tbody",null,crowd)))),
     h("section",{class:"card"},h("h2",{text:"Take home"}),
       h("ul",null,
-        h("li",{text:"A finding in print is a starting point. Treat an unreplicated one with caution."}),
-        h("li",{text:"Small samples, wide confidence intervals and surprising claims raise the risk of failure. They do not guarantee it: sunk cost looked shaky and held up."}),
-        h("li",{text:"Even replicated effects can shrink: framing fell from d = 1.13 to d = 0.60."}),
-        h("li",{text:"\"Not significant\" is not \"no effect\". A Bayes factor can show evidence for no effect, as it did for the precognition replications, where p = .83 could not."}),
+        h("li",{text:"Direct replications are rare, so a finding in print is a starting point. An unreplicated one deserves caution."}),
+        h("li",{text:"Small samples are a warning sign, especially for interactions: Kay and Ross had about 14 people per condition."}),
+        h("li",{text:"\"Not significant\" is not \"no effect\". The subliminal anchoring paper treated p > .80 as proof that the numbers were invisible, and the replication found people could see them."}),
+        h("li",{text:"Missing methods details make a study hard to check: no information on blinding in the synchrony paper, and no original materials for the anchoring team."}),
+        h("li",{text:"Surprising does not mean false. Choice blindness had weak spots but replicated with a different method."}),
         h("li",{text:"Low power is why so many original results are overestimates, which is the next question to ask of any single study."})),
       h("div",{class:"row",style:"margin-top:12px"},h("button",{class:"btn",onclick:()=>{S=fresh();save();render();},text:"Play again"}),h("button",{class:"btn ghost",onclick:()=>{S.screen="play";S.pi=PAPERS.length-1;save();render();},text:"Back to the last paper"}))));
 }
@@ -398,7 +456,7 @@ function render(){if(S.board&&S.screen==="play")viewBoard();else if(S.screen==="
 S=load()||fresh();
 if(S.screen==="play"&&(!S.cur||S.cur.length!==S.teams.length||typeof S.cur[0]!=="object"))S.cur=blankCur();
 render();
-window.__test={betNet,paperNet,chipsUsed,power,requiredN,bf01jzs,bf01bic};
+window.__test={betNet,paperNet,chipsUsed,power,requiredN,bf01jzs,bf01bic,wilson,minDetectable,PAPERS};
 </script>
 <style>
 .prog{list-style:none;display:flex;gap:8px;padding:0;margin:0 0 16px;flex-wrap:wrap}
@@ -524,6 +582,15 @@ footer a,summary{color:var(--gold)}
 .trayrow b{font:700 20px var(--display);font-variant-numeric:tabular-nums}
 .trayrow b.pos{color:var(--real)}.trayrow b.neg{color:var(--hoax)}
 @media (max-width:700px){.bet{grid-template-columns:1fr}.trayrow{grid-template-columns:1fr auto}.trayrow .bn{grid-column:1/-1}}
+
+.paper .hl.ttl{text-transform:none;font:700 clamp(21px,3.6vw,30px)/1.22 var(--display);letter-spacing:.01em}
+.reveal p{margin:0 0 8px}
+.reveal.new{border-color:var(--gold);box-shadow:0 0 0 2px rgba(232,185,74,.35)}
+.reveal .stats{margin-top:8px}
+.lesson{font:700 16px var(--display);text-transform:uppercase;letter-spacing:.06em;color:var(--gold);margin:12px 0 4px}
+.ci-bar{position:relative;height:16px;background:var(--bg);border:1px solid var(--line);border-radius:3px;margin:6px 0 2px}
+.ci-bar i{position:absolute;top:0;bottom:0;background:var(--gold);opacity:.55;border-radius:2px}
+.ci-bar b{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1px;background:var(--ink)}
 </style>
 </body>
 </html>
