@@ -18,6 +18,12 @@ html,body{margin:0}body{background:var(--bg);color:var(--ink);font:17px/1.55 var
 <body>
 <style>
 .wrap{max-width:980px;margin:0 auto;padding:0 16px 56px}
+.welcome{padding:clamp(22px,5vw,42px)}
+.welcome .tag{display:inline-block;margin:0 0 12px}
+.welcome-title{font-size:clamp(30px,5vw,44px);max-width:18ch;line-height:1.05}
+.welcome-lead{font-size:clamp(18px,2.4vw,22px);max-width:60ch;color:var(--ink)}
+.welcome h3{margin-top:24px}
+.welcome-note{margin-top:18px}
 .mast{padding:22px 0 14px;border-bottom:4px double var(--ink);margin-bottom:18px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 20px}
 .mast h1{font:700 clamp(34px,7vw,60px)/1 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:0}
 .mast h1 span{background:var(--hoax);color:#fff;padding:0 .18em;margin-left:.05em}
@@ -144,7 +150,7 @@ const PAPERS=[
 ];
 
 /* Paper order: the two that replicated are not both last */
-const ORDER=["hsee","kay","anchor","choice","sync"];
+const ORDER=["kay","hsee","anchor","choice","sync"];
 PAPERS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 
 /* ---------- pure functions ---------- */
@@ -189,9 +195,7 @@ const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 /* ---------- state ---------- */
 const KEY="headline-or-hoax-v3";
 let S=null;
-const PL_DEFAULT="https://github.com/JoaquinDellarossa/Pips_project";
-function safePL(){return (S&&typeof S.plink==="string"&&/^https:\/\//.test(S.plink))?S.plink:PL_DEFAULT;}
-function fresh(){return{screen:"setup",teams:["Team 1"],pi:0,st:-1,cur:[{side:null,n:0}],bets:{},rev:{},plink:PL_DEFAULT,board:false};}
+function fresh(){return{screen:"home",orderVersion:1,teams:["Team 1"],pi:0,st:-1,cur:[{side:null,n:0}],bets:{},rev:{},board:false};}
 function blankCur(){return S.teams.map(()=>({side:null,n:0}));}
 function standings(){return S.teams.map((name,t)=>{let tot=0,n=0;PAPERS.forEach((P,pi)=>{if(S.rev[pi]&&S.bets[pi]){tot+=paperNet(S.bets[pi][t],P.outcome);n++;}});return{name,tot,n};}).sort((a,b)=>b.tot-a.tot);}
 function viewBoard(){
@@ -209,27 +213,32 @@ function h(tag,props,...kids){const e=document.createElement(tag);for(const k in
 const app=document.getElementById("app");
 function mount(...nodes){app.replaceChildren(...nodes);window.scrollTo({top:0});}
 
-/* ---------- setup ---------- */
+/* ---------- welcome and setup ---------- */
+function viewHome(){
+  const resume=S.homeResume;
+  mount(h("section",{class:"card welcome"},
+    h("p",{class:"tag",text:"A research methods betting game"}),
+    h("h2",{class:"welcome-title",text:"Can you spot which findings hold up?"}),
+    h("p",{class:"welcome-lead",text:"Read five published psychology claims, examine the evidence one piece at a time, and bet whether each result replicated."}),
+    h("h3",{text:"How to play"}),
+    h("div",{class:"steps"},
+      h("div",null,h("b",{text:"1  Start with the title"}),h("span",{class:"muted",text:"Make an initial prediction from the paper title and claim."})),
+      h("div",null,h("b",{text:"2  Weigh the evidence"}),h("span",{class:"muted",text:"See the original finding, then inspect the design and a power or precision check."})),
+      h("div",null,h("b",{text:"3  Place your bets"}),h("span",{class:"muted",text:"After each reveal, put up to 10 chips on REAL or HOAX. Later bets count more."}))),
+    h("p",{class:"small muted welcome-note",text:"REAL means the core result was found again in a later study. HOAX means it was not. The evidence appears in stages, so you can change your confidence as you learn more."}),
+    h("p",{class:"small muted",text:"A chip on the right side wins one chip; a chip on the wrong side loses one. Bets count ×1, ×2, then ×3. Unbet chips stay safe."}),
+    h("div",{class:"row",style:"margin-top:20px"},
+      h("button",{class:"btn",onclick:()=>{S.screen="setup";save();render();},text:"Choose your team name"}),
+      resume?h("button",{class:"btn ghost",onclick:()=>{S.screen=resume;S.homeResume=null;save();render();},text:"Resume saved game"}):null)));
+}
 function viewSetup(){
   const teamName=h("input",{type:"text",id:"teamName",value:S.teams[0]||"Team 1",maxlength:"24",style:"width:100%"});
-  const plIn=h("input",{type:"text",id:"plink",value:S.plink||PL_DEFAULT,style:"width:100%",inputmode:"url"});
-  mount(
-    h("section",{class:"card"},
-      h("h2",{text:"How to play"}),
-      h("p",{text:"As one team, you will see five real psychology findings, one at a time. Each starts with only the title of the original paper and no bet. Then the evidence is revealed in three steps, with a bet after each. For each paper your team gets 10 chips to spread over the three bets, on REAL (a later study found the same result) or HOAX (it did not)."}),
-      h("div",{class:"steps"},
-        h("div",null,h("b",{text:"0  Title"}),h("span",{class:"muted",text:"Only the title of the original paper. No bet yet."})),
-        h("div",null,h("b",{text:"1  The claim"}),h("span",{class:"muted",text:"What the paper says. Bet a few chips, or save them. Chips count ×1."})),
-        h("div",null,h("b",{text:"2  The finding"}),h("span",{class:"muted",text:"What the original study found, with numbers. Add chips, or bet the other way. Chips count ×2."})),
-        h("div",null,h("b",{text:"3  The method"}),h("span",{class:"muted",text:"How it was done, with a tool to calculate power or precision. Your final chips count ×3."}))),
-      h("p",{class:"small muted",style:"margin-top:14px",text:"Scoring: a chip on the right side wins a chip and a chip on the wrong side loses one. Chips in later bets count more: ×1 in the first bet, ×2 in the second and ×3 in the final bet. Betting one way early and the other way later means one of those bets loses, so changing your mind costs chips. Chips you keep are safe. See how many chips your team earns by the end."}),
-      h("p",{class:"small muted",text:"For scale: in the SCORE project (Tyner et al., 2026), 49% of 164 tested papers replicated."})),
-    h("section",{class:"card"},
-      h("h2",{text:"Your team"}),
-      h("label",{for:"teamName",class:"small muted",style:"display:block;margin-bottom:6px",text:"Choose a team name"}),teamName,
-      h("label",{for:"plink",class:"small muted",style:"display:block;margin-top:14px",text:"PowerLab link for the power-check step (papers 1 to 3) (paste the web address if it is hosted online)"}),plIn,
-      h("div",{class:"row",style:"margin-top:16px"},
-        h("button",{class:"btn",onclick:()=>{const pl=plIn.value.trim();const name=teamName.value.trim()||"Team 1";S=fresh();S.plink=/^https:\/\//.test(pl)?pl:PL_DEFAULT;S.teams=[name];S.cur=blankCur();S.screen="play";ensureBets(0);save();render();},text:"Start the game"}))));
+  mount(h("section",{class:"card"},
+    h("h2",{text:"Set up your team"}),
+    h("label",{for:"teamName",class:"small muted",style:"display:block;margin-bottom:6px",text:"Choose a team name"}),teamName,
+    h("div",{class:"row",style:"margin-top:16px"},
+      h("button",{class:"btn ghost",onclick:()=>{S.screen="home";save();render();},text:"Back"}),
+      h("button",{class:"btn",onclick:()=>{const name=teamName.value.trim()||"Team 1";S=fresh();S.teams=[name];S.cur=blankCur();S.screen="play";ensureBets(0);save();render();},text:"Start the game"}))));
 }
 
 /* ---------- play ---------- */
@@ -249,6 +258,15 @@ function rackResult(t,o){
   while(list.length<CHIPS)list.push({k:"kept"});
   const net=paperNet(bs,o);
   return rack(list,S.teams[t]+": net "+fmt(net)+" chips this paper");
+}
+function lockedBetsCard(P){
+  const bs=(S.bets[S.pi]&&S.bets[S.pi][0])||[];
+  const labels=["After the claim","After the original finding"];
+  return h("section",{class:"card locked-bets"},h("h3",{text:"Your earlier bet is locked in"}),
+    h("ul",null,Array.from({length:Math.min(S.st,2)},(_,st)=>{
+      const b=bs[st]||{n:0,side:null};
+      return h("li",null,h("b",{text:labels[st]+":"})," ",b.n?b.n+" chip"+(b.n===1?"":"s")+" on "+(b.side==="R"?"REAL":"HOAX")+" (×"+STAGE_W[st]+")":"no chips staked; saved them");
+    })));
 }
 function viewPlay(){
   const P=PAPERS[S.pi];ensureBets(S.pi);
@@ -276,6 +294,7 @@ function viewPlay(){
       R.stats?h("dl",{class:"stats"},R.stats.map(r=>[h("dt",{text:r[0]}),h("dd",{text:r[1]})])):null));
     if(i===2&&P.calc)nodes.push(P.calc.kind==="prop"?propCard(P):powerCard(P));
   }
+  if(!revealed&&S.st>0)nodes.push(lockedBetsCard(P));
   if(!revealed){nodes.push(betCard(P));}
   else{nodes.push(resultCard(P));}
   mount(...nodes);
@@ -367,6 +386,26 @@ function powerCard(P){
   const dS=h("input",{type:"range",id:"pd",min:"0.05",max:"1.5",step:"0.01",value:d});
   const nL=h("output",{for:"pn"});const dL=h("output",{for:"pd"});
   const dLab=h("label",{for:"pd",class:"small muted",text:PK[kind].eff});
+  const vizTitle=h("h3",{text:"See what power means"});
+  const vizNote=h("p",{class:"small muted",text:"The curve shows the chance of p < .05 if an effect of the assumed size is real. It is an illustration, not a reconstruction of the original study's true effect."});
+  const designCell=label=>h("td",null,h("b",{text:label+" prime"}),h("span",{text:"n ≈ 14"}));
+  const designTable=h("table",{class:"design-table"},
+    h("thead",null,h("tr",null,h("th",{scope:"col",text:"Prime"}),h("th",{scope:"col",text:"Interpret the game, then decide"}),h("th",{scope:"col",text:"Decide, then interpret the game"}))),
+    h("tbody",null,
+      h("tr",null,h("th",{scope:"row",text:"Cooperative"}),designCell("Cooperative"),designCell("Cooperative")),
+      h("tr",null,h("th",{scope:"row",text:"Competitive"}),designCell("Competitive"),designCell("Competitive"))));
+  const design=h("div",{class:"design-viz"},
+    h("h3",{text:"Study design: a 2 × 2 experiment"}),
+    h("p",{class:"small muted",text:"Each participant was assigned to one combination of the two factors. The original study had 56 people total, about 14 in each condition."}),
+    h("div",{class:"scroll"},designTable),
+    h("p",{class:"interaction-callout",text:"Predicted interaction: the cooperative-versus-competitive difference in willingness to cooperate should be larger when people interpret the game before deciding."}),
+    h("p",{class:"small muted",text:"Replication note: the original materials were unavailable, so the replication team reconstructed and adapted parts of the procedure, including the priming materials."}));
+  const svgNS="http://www.w3.org/2000/svg", svg=document.createElementNS(svgNS,"svg");
+  svg.setAttribute("viewBox","0 0 640 300");svg.setAttribute("role","img");svg.setAttribute("aria-label","Power curve for the assumed interaction size, with original and replication sample sizes marked");svg.classList.add("power-curve");
+  const dots=h("div",{class:"sim-dots"});
+  const simSummary=h("p",{class:"small muted","aria-live":"polite"});
+  function svgNode(tag,attrs={},txt){const e=document.createElementNS(svgNS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;svg.append(e);return e;}
+  const viz=h("section",{class:"power-viz"},design,vizTitle,vizNote,svg,h("div",{class:"small muted",text:"Total sample size (N) · the dashed line marks 80% power"}),h("h3",{text:"Imagine running the study 100 times"}),h("p",{class:"small muted",text:"Each dot is one simulated study. Green means p < .05; muted means it missed the effect, even though the assumed effect is real."}),dots,simSummary);
   const kindSel=h("select",{id:"pk",onchange:e=>{kind=e.target.value;nS.min=kind==="int"?"8":"5";nS.max=String(PK[kind].max);if(+nS.value>PK[kind].max)nS.value=PK[kind].max;if(+nS.value<+nS.min)nS.value=nS.min;dLab.textContent=PK[kind].eff;upd();}},
     Object.keys(PK).map(k=>h("option",{value:k,selected:k===kind,text:PK[k].lab})));
   function upd(){
@@ -377,6 +416,24 @@ function powerCard(P){
     bar.firstChild.style.width=(pw*100)+"%";bar.lastChild.style.left="80%";
     const need=requiredN(d,kind,0.8);const minE=minDetectable(n,kind);
     info.textContent="If a real effect of "+fe(d)+" exists, a study with "+K.nTxt(n)+" detects it "+Math.round(pw*100)+"% of the time. To reach 80% power you would need about "+(need?need:"more than 5,000")+" "+K.who+". With this sample, only an observed effect of at least "+fe(minE)+" would reach p < .05.";
+    if(kind==="int"){
+      svg.replaceChildren();
+      const L=58,R=620,T=18,B=244,xMax=400;
+      const X=v=>L+(v-8)/(xMax-8)*(R-L),Y=v=>B-v*(B-T);
+      for(let v=0;v<=1.001;v+=0.2){svgNode("line",{x1:L,y1:Y(v),x2:R,y2:Y(v),stroke:v===0.8?"#E8B94A":"#2E5A47","stroke-width":v===0.8?2:1,"stroke-dasharray":v===0.8?"6 4":""});svgNode("text",{x:L-9,y:Y(v)+4,"text-anchor":"end",fill:"#B7C6B3","font-size":12},Math.round(v*100)+"%");}
+      svgNode("line",{x1:L,y1:B,x2:R,y2:B,stroke:"#B7C6B3"});
+      let path="";for(let nn=8;nn<=400;nn+=2){const pt=X(nn)+","+Y(power(nn,d,"int"));path+=(nn===8?"M":"L")+pt;}
+      svgNode("path",{d:path,fill:"none",stroke:"#55D69B","stroke-width":4,"stroke-linejoin":"round"});
+      const marks=[{n:56,label:"Original 56"},{n:202,label:"Target 202"},{n:346,label:"Recruited 346"}];
+      marks.forEach((m,i)=>{const xx=X(m.n),yy=Y(power(m.n,d,"int"));svgNode("line",{x1:xx,y1:T,x2:xx,y2:B,stroke:"#B7C6B3","stroke-width":1,"stroke-dasharray":"3 5",opacity:.75});svgNode("circle",{cx:xx,cy:yy,r:5,fill:"#E8B94A",stroke:"#0A3324","stroke-width":2});svgNode("text",{x:xx,y:B+18+(i===1?13:0),"text-anchor":m.n>315?"end":m.n<80?"start":"middle",fill:"#F6EDD3","font-size":11},m.label);});
+      const sx=X(n),sy=Y(pw);svgNode("line",{x1:sx,y1:T,x2:sx,y2:B,stroke:"#FF7A72","stroke-width":2,"stroke-dasharray":"5 4"});svgNode("circle",{cx:sx,cy:sy,r:7,fill:"#FF7A72",stroke:"#F6EDD3","stroke-width":2});
+      svgNode("text",{x:(L+R)/2,y:294,"text-anchor":"middle",fill:"#B7C6B3","font-size":13},"Total sample size (N)");
+      dots.replaceChildren();
+      const simNs=[56,346];
+      const dotStats=simNs.map(nn=>{const prob=power(nn,d,"int"),outcomes=Array.from({length:100},()=>Math.random()<prob),hit=outcomes.filter(Boolean).length;const group=h("div",{class:"sim-group"},h("b",{text:"N = "+nn+(nn===56?" · original":" · replication sample")}),h("div",{class:"dot-grid","aria-label":hit+" of 100 simulated studies significant"},outcomes.map(ok=>h("i",{class:ok?"hit":"miss","aria-hidden":"true"}))));dots.append(group);return nn+": "+hit+" of 100";});
+      simSummary.textContent="One random set of 100 studies with this assumed effect: "+dotStats.join("; ")+" with p < .05. The counts will vary when you move a slider.";
+      viz.hidden=false;
+    }else{viz.hidden=true;}
   }
   nS.addEventListener("input",upd);dS.addEventListener("input",upd);
   const wrap=h("section",{class:"card"},h("h3",{text:"Power check"}),
@@ -386,9 +443,8 @@ function powerCard(P){
     h("div",{class:"row",style:"margin:6px 0 10px"},
       c.pub?h("button",{class:"btn ghost",onclick:()=>{dS.value=Math.max(0.05,+(c.pub/2).toFixed(2));upd();},text:"Try half the published effect"}):null,
       h("button",{class:"btn ghost",onclick:()=>{kind=c.kind;kindSel.value=c.kind;nS.min=kind==="int"?"8":"5";nS.max=String(PK[kind].max);nS.value=c.n;dS.value=c.d;dLab.textContent=PK[kind].eff;upd();},text:"Reset"})),
-    pOut,bar,h("div",{class:"small muted",style:"text-align:right",text:"line = 80% target"}),info,
-    h("p",{class:"small muted",text:"This is an approximation. Open PowerLab for exact numbers and sampling distributions, enter this paper's values, and come back to place your final bet."}),
-    h("a",{class:"btn",href:safePL(),target:"_blank",rel:"noopener",text:"Open PowerLab"}));
+    pOut,bar,h("div",{class:"small muted",style:"text-align:right",text:"line = 80% target"}),info,viz,
+    h("p",{class:"small muted",text:"This is an approximate power calculation. Use it to compare how sample size and the assumed interaction size change the chance of detecting an effect."}));
   upd();return wrap;
 }
 /* Precision card for a proportion (choice blindness): Wilson 95% interval */
@@ -445,11 +501,21 @@ function viewFinal(){
 }
 
 /* ---------- router ---------- */
-function render(){if(S.board&&S.screen==="play")viewBoard();else if(S.screen==="setup")viewSetup();else if(S.screen==="final")viewFinal();else viewPlay();}
-S=load()||fresh();
+function render(){if(S.board&&S.screen==="play")viewBoard();else if(S.screen==="home")viewHome();else if(S.screen==="setup")viewSetup();else if(S.screen==="final")viewFinal();else viewPlay();}
+const restored=load();
+S=restored||fresh();
+const needsOrderMigration=!!(restored&&restored.orderVersion!==1);
+if(needsOrderMigration){
+  const oldOrder=["hsee","kay","anchor","choice","sync"],activeId=oldOrder[S.pi]||"hsee";
+  const remap=source=>{const target={};oldOrder.forEach((id,oldIndex)=>{const newIndex=ORDER.indexOf(id);if(Object.prototype.hasOwnProperty.call(source,oldIndex))target[newIndex]=source[oldIndex];});return target;};
+  S.bets=remap(S.bets||{});S.rev=remap(S.rev||{});S.pi=Math.max(0,ORDER.indexOf(activeId));S.orderVersion=1;
+}
 if(!Array.isArray(S.teams)||!S.teams.length)S.teams=["Team 1"];
 if(S.teams.length>1){S.teams=S.teams.slice(0,1);S.cur=(S.cur||[]).slice(0,1);for(const pi in S.bets)S.bets[pi]=(S.bets[pi]||[]).slice(0,1);S.board=false;save();}
 if(S.screen==="play"&&(!S.cur||S.cur.length!==S.teams.length||typeof S.cur[0]!=="object"))S.cur=blankCur();
+S.homeResume=restored&&(["play","final"].includes(restored.screen)?restored.screen:restored.homeResume||null);
+S.screen="home";
+if(needsOrderMigration)save();
 render();
 window.__test={betNet,paperNet,chipsUsed,power,requiredN,bf01jzs,bf01bic,wilson,minDetectable,PAPERS};
 </script>
@@ -476,6 +542,23 @@ window.__test={betNet,paperNet,chipsUsed,power,requiredN,bf01jzs,bf01bic,wilson,
 .pw-bar{position:relative;height:16px;background:var(--bg);border:1px solid var(--line);border-radius:3px;margin:6px 0 2px;overflow:hidden}
 .pw-bar i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0;transition:width .25s}
 .pw-bar u{position:absolute;top:0;bottom:0;width:2px;background:var(--hoax);text-decoration:none}
+.power-viz{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+.power-viz h3{margin:14px 0 6px}
+.design-viz{background:rgba(0,0,0,.14);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:18px}
+.design-viz>h3:first-child{margin-top:0}
+.design-table{width:100%;border-collapse:collapse;min-width:520px;font-size:14px}
+.design-table th,.design-table td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+.design-table thead th{background:rgba(232,185,74,.1);color:var(--gold)}
+.design-table tbody th{color:var(--ink)}
+.design-table td b,.design-table td span{display:block}
+.design-table td span{margin-top:4px;color:var(--muted);font-size:13px}
+.interaction-callout{margin:12px 0 6px;padding:10px 12px;border-left:4px solid var(--gold);background:rgba(232,185,74,.08);font-weight:600}
+.power-curve{display:block;width:100%;height:auto;margin:8px 0 0;overflow:visible}
+.sim-dots{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin:10px 0}
+.sim-group>b{display:block;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.dot-grid{display:grid;grid-template-columns:repeat(10,12px);gap:4px;width:max-content;max-width:100%}
+.dot-grid i{width:12px;height:12px;border-radius:50%;background:#526258;border:1px solid rgba(255,255,255,.25)}
+.dot-grid i.hit{background:var(--real);border-color:#D7FFEA}
 .result{position:relative;border-left:8px solid var(--hoax)}
 .result.real{border-left-color:var(--real)}
 .stamp{position:absolute;right:16px;top:14px;font:700 26px var(--display);letter-spacing:.14em;border:3px solid currentColor;padding:2px 12px;transform:rotate(-6deg);color:var(--hoax);opacity:.9}
