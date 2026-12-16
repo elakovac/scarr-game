@@ -211,32 +211,25 @@ function mount(...nodes){app.replaceChildren(...nodes);window.scrollTo({top:0});
 
 /* ---------- setup ---------- */
 function viewSetup(){
-  const names=S.teams.slice();
-  const list=h("div",{class:"teams"});
-  function drawNames(){list.replaceChildren(...names.map((n,i)=>h("div",null,h("label",{class:"small muted",for:"tn"+i,text:"Team "+(i+1)}),h("input",{type:"text",id:"tn"+i,value:n,maxlength:"24",style:"width:100%",oninput:e=>{names[i]=e.target.value;}}))));}
-  const count=h("select",{id:"tcount",onchange:e=>{const k=+e.target.value;while(names.length<k)names.push("Team "+(names.length+1));names.length=k;drawNames();hint.textContent=k===1?"One team: play on your own device.":"Several teams: use one shared screen. The host types in each team's bet.";}},
-    [1,2,3,4,5,6,7,8].map(k=>h("option",{value:k,selected:k===names.length,text:k===1?"1 team":k+" teams"})));
+  const teamName=h("input",{type:"text",id:"teamName",value:S.teams[0]||"Team 1",maxlength:"24",style:"width:100%"});
   const plIn=h("input",{type:"text",id:"plink",value:S.plink||PL_DEFAULT,style:"width:100%",inputmode:"url"});
-  const hint=h("span",{class:"muted small",text:names.length===1?"One team: play on your own device.":"Several teams: use one shared screen. The host types in each team's bet."});
-  drawNames();
   mount(
     h("section",{class:"card"},
       h("h2",{text:"How to play"}),
-      h("p",{text:"You will see five real psychology findings, one at a time. Each starts with only the title of the original paper and no bet. Then the evidence is revealed in three steps, with a bet after each. For each paper you get 10 chips to spread over the three bets, on REAL (a later study found the same result) or HOAX (it did not)."}),
+      h("p",{text:"As one team, you will see five real psychology findings, one at a time. Each starts with only the title of the original paper and no bet. Then the evidence is revealed in three steps, with a bet after each. For each paper your team gets 10 chips to spread over the three bets, on REAL (a later study found the same result) or HOAX (it did not)."}),
       h("div",{class:"steps"},
         h("div",null,h("b",{text:"0  Title"}),h("span",{class:"muted",text:"Only the title of the original paper. No bet yet."})),
         h("div",null,h("b",{text:"1  The claim"}),h("span",{class:"muted",text:"What the paper says. Bet a few chips, or save them. Chips count ×1."})),
         h("div",null,h("b",{text:"2  The finding"}),h("span",{class:"muted",text:"What the original study found, with numbers. Add chips, or bet the other way. Chips count ×2."})),
         h("div",null,h("b",{text:"3  The method"}),h("span",{class:"muted",text:"How it was done, with a tool to calculate power or precision. Your final chips count ×3."}))),
-      h("p",{class:"small muted",style:"margin-top:14px",text:"Scoring: a chip on the right side wins a chip and a chip on the wrong side loses one. Chips in later bets count more: ×1 in the first bet, ×2 in the second and ×3 in the final bet. Betting one way early and the other way later means one of those bets loses, so changing your mind costs chips. Chips you keep are safe. The team with the most chips at the end wins."}),
-      h("p",{class:"small muted",text:"For scale: in the SCORE project (Tyner et al., 2026), 49% of 164 tested papers replicated. Here, 2 of the 5 did."})),
+      h("p",{class:"small muted",style:"margin-top:14px",text:"Scoring: a chip on the right side wins a chip and a chip on the wrong side loses one. Chips in later bets count more: ×1 in the first bet, ×2 in the second and ×3 in the final bet. Betting one way early and the other way later means one of those bets loses, so changing your mind costs chips. Chips you keep are safe. See how many chips your team earns by the end."}),
+      h("p",{class:"small muted",text:"For scale: in the SCORE project (Tyner et al., 2026), 49% of 164 tested papers replicated."})),
     h("section",{class:"card"},
-      h("h2",{text:"Teams"}),
-      h("div",{class:"row",style:"align-items:center"},h("label",{for:"tcount",class:"muted",text:"How many teams?"}),count,hint),
-      list,
+      h("h2",{text:"Your team"}),
+      h("label",{for:"teamName",class:"small muted",style:"display:block;margin-bottom:6px",text:"Choose a team name"}),teamName,
       h("label",{for:"plink",class:"small muted",style:"display:block;margin-top:14px",text:"PowerLab link for the power-check step (papers 1 to 3) (paste the web address if it is hosted online)"}),plIn,
       h("div",{class:"row",style:"margin-top:16px"},
-        h("button",{class:"btn",onclick:()=>{const pl=plIn.value.trim();S=fresh();S.plink=/^https:\/\//.test(pl)?pl:PL_DEFAULT;S.teams=names.map((n,i)=>n.trim()||"Team "+(i+1));S.cur=blankCur();S.screen="play";ensureBets(0);save();render();},text:"Start the game"}))));
+        h("button",{class:"btn",onclick:()=>{const pl=plIn.value.trim();const name=teamName.value.trim()||"Team 1";S=fresh();S.plink=/^https:\/\//.test(pl)?pl:PL_DEFAULT;S.teams=[name];S.cur=blankCur();S.screen="play";ensureBets(0);save();render();},text:"Start the game"}))));
 }
 
 /* ---------- play ---------- */
@@ -268,7 +261,7 @@ function viewPlay(){
     h("div",{class:"row",style:"justify-content:space-between;align-items:baseline"},h("h3",{text:"Paper "+(S.pi+1)+" of "+PAPERS.length}),h("span",{class:"tag",text:P.tag})),
     h("p",{class:"hl ttl",text:P.title}),
     h("p",{class:"muted small",text:P.cite}));
-  const nodes=[h("div",{class:"row",style:"justify-content:space-between;align-items:center;margin-bottom:16px"},prog,h("button",{class:"btn ghost",onclick:()=>{S.board=true;save();render();},text:"Big-screen standings"})),paper];
+  const nodes=[h("div",{class:"row",style:"justify-content:flex-start;align-items:center;margin-bottom:16px"},prog),paper];
   if(S.st<0&&!revealed){
     nodes.push(h("section",{class:"card"},h("h3",{text:"No bets yet"}),
       h("p",{text:"This is the title of a published paper. Does it sound like something that holds up? You will not bet on it yet. Evidence arrives in three steps, with a bet after each."}),
@@ -433,12 +426,12 @@ function viewFinal(){
   const share=(pi,st)=>{let r=0,hh=0;T.forEach((_,t)=>{const b=S.bets[pi][t][st];if(b&&b.n){if(b.side==="R")r+=b.n;else hh+=b.n;}});return(r+hh)?Math.round(r/(r+hh)*100)+"%":"no bets";};
   const crowd=PAPERS.map((P,pi)=>h("tr",null,h("th",{scope:"row",text:P.tag}),h("td",{text:share(pi,0)}),h("td",{text:share(pi,2)}),h("td",{class:P.outcome?"yes":"no",text:P.outcome?"Replicated":"Did not replicate"})));
   mount(
-    h("section",{class:"card"},h("h2",{text:"Final scores"}),
+    h("section",{class:"card"},h("h2",{text:"Your team’s score"}),
       h("ol",{class:"lb"},rows.map((r,i)=>h("li",null,h("span",{class:"rk",text:String(i+1)}),h("span",{class:"nm",text:r.name}),h("span",{class:"sc",text:fmt(r.tot)+" chips"}),h("span",{class:"small muted",text:"won "+r.gain+", lost "+r.loss+" (chips count ×1, ×2, ×3 by bet)"}))))),
     h("section",{class:"card"},h("h2",{text:"Did more evidence help?"}),
-      h("p",{class:"muted small",text:"Share of all chips that were on the right side, across "+T.length+(T.length===1?" team":" teams")+" and all five papers."}),bars,
+      h("p",{class:"muted small",text:"Share of your team's chips that were on the right side across all five papers."}),bars,
       h("p",{text:diff==null?"Not enough bets to compare.":diff>5?"The extra evidence moved chips toward the right side by "+Math.round(diff)+" percentage points. Sample sizes, effect sizes and methods sections carry real information about which findings will hold up.":diff<-5?"The extra evidence moved chips toward the wrong side by "+Math.round(-diff)+" percentage points. With only five papers that can happen: the cues raise or lower risk, but they do not decide the outcome.":"The extra evidence barely changed where the chips went. With only five papers that is not unusual: the cues shift the odds but do not decide the outcome."})),
-    h("section",{class:"card"},h("h2",{text:"The room's bets"}),
+    h("section",{class:"card"},h("h2",{text:"Your team's bets"}),
       h("div",{class:"scroll"},h("table",null,h("thead",null,h("tr",null,h("th",{text:"Paper"}),h("th",{text:"Chips on REAL, bet 1"}),h("th",{text:"Chips on REAL, final bet"}),h("th",{text:"What happened"}))),h("tbody",null,crowd)))),
     h("section",{class:"card"},h("h2",{text:"Take home"}),
       h("ul",null,
@@ -454,6 +447,8 @@ function viewFinal(){
 /* ---------- router ---------- */
 function render(){if(S.board&&S.screen==="play")viewBoard();else if(S.screen==="setup")viewSetup();else if(S.screen==="final")viewFinal();else viewPlay();}
 S=load()||fresh();
+if(!Array.isArray(S.teams)||!S.teams.length)S.teams=["Team 1"];
+if(S.teams.length>1){S.teams=S.teams.slice(0,1);S.cur=(S.cur||[]).slice(0,1);for(const pi in S.bets)S.bets[pi]=(S.bets[pi]||[]).slice(0,1);S.board=false;save();}
 if(S.screen==="play"&&(!S.cur||S.cur.length!==S.teams.length||typeof S.cur[0]!=="object"))S.cur=blankCur();
 render();
 window.__test={betNet,paperNet,chipsUsed,power,requiredN,bf01jzs,bf01bic,wilson,minDetectable,PAPERS};
