@@ -89,7 +89,7 @@ const PAPERS=[
   {h:"The design",fig:"hsee",p:["Each participant evaluated only one gift, together with the price range for that kind of gift: scarves in the store ran from $5 to $50, coats from $50 to $500. So the scarf was expensive for a scarf, and the coat was cheap for a coat."]},
   {h:"The original finding",p:["People who judged someone giving a $45 scarf rated that giver as more generous than people who judged someone giving a $55 coat.","Do the design and the evidence support the claim?"],
    stats:[["Participants (N)","83"],["Effect size","d = 0.69, 95% CI [0.24, 1.13]"],["Significance","p = .002"]]}],
- calc:{kind:"two",n:15,d:0.3,pub:0.69,note:"Question: how often would a study this size find a real effect of this size? The original study had 83 participants, about 42 per group, and reported an effect of d = 0.69. Use the sliders to set the original study's values and read the power, then try half the published effect."},
+ calc:{kind:"two",n:15,d:0.3,pub:0.69,note:"Question: how often would a study this size find a real effect of this size? The original study had 83 participants, about 42 per group, and the effect works out to about d = 0.69. Use the sliders to set the original study's values and read the power, then try half the published effect."},
  outcome:true,
  verdict:"Replicated",
  key:["Many Labs 2 re-ran it with 7,646 participants and found the effect again: d = 0.78 (original 0.69).", "A separate preregistered replication (N = 403) also supported it."],
@@ -356,7 +356,7 @@ function hseeFigure(){
   };
   return h("figure",{class:"hf","aria-label":"Design: Group A judged a $45 scarf in a $5 to $50 range, Group B a $55 coat in a $50 to $500 range"},
     h("div",{class:"hf-row"},side("A",42,"🧣","Scarf",45,5,50),h("div",{class:"hf-or",text:"OR"}),side("B",41,"🧥","Coat",55,50,500)),
-    h("p",{class:"small",style:"text-align:center;margin:8px 0 0"},h("b",{text:"Task: "}),'Rate "How generous is this gift-giver?" (1 to 7)'));
+    h("p",{class:"small",style:"text-align:center;margin:8px 0 0"},h("b",{text:"Task: "}),'Rate "How generous is this gift-giver?" (0 to 6)'));
 }
 const QZ={};
 function quizBlock(P,Q){
@@ -452,8 +452,9 @@ function powerCard(P){
   const pOut=h("div",{class:"pw-num"});const bar=h("div",{class:"pw-bar"},h("i"),h("u"));
   const info=h("p",{class:"small"});
   const nS=h("input",{type:"range",id:"pn",min:kind==="int"?"8":"5",max:String(SU?SU.nMax:PK[kind].max),step:kind==="int"?"4":"1",value:n});
-  const nEntry=h("input",{type:"number",id:"pNEntry",min:kind==="int"?"8":"5",max:String(SU?SU.nMax:PK[kind].max),step:kind==="int"?"4":"1",value:n,inputmode:"numeric","aria-label":"Total sample size"});
+  const nEntry=h("input",{type:"number",id:"pNEntry",min:kind==="int"?"8":"5",max:String(SU?SU.nMax:PK[kind].max),step:kind==="int"?"4":"1",value:n,inputmode:"numeric","aria-label":kind==="int"?"Total sample size (N)":"Sample size per group (n)"});
   const matchMsg=h("p",{class:"small",role:"status","aria-live":"polite",style:"margin:6px 0"});
+  const nEntryLab=h("label",{for:"pNEntry",class:"small muted",text:kind==="int"?"Enter total N":"Enter n (per group)"});
   const nEntryError=h("p",{class:"small warn",role:"alert"});
   const dS=h("input",{type:"range",id:"pd",min:"0.05",max:"1.5",step:"0.01",value:d});
   const nL=h("output",{for:"pn"});const dL=h("output",{for:"pd"});
@@ -500,6 +501,7 @@ function powerCard(P){
     n=+nS.value;d=+dS.value;const pw=power(n,d,kind);const K=PK[kind];
     if(P.id==="kay"&&d!==challengeEffect){challengeEffect=d;if(!guessInput.value){}else guessFeedback.textContent="The assumed interaction size changed. Check your estimate again.";challengeEffect=d;}
     const fe=v=>K.unit==="d"?"d = "+v.toFixed(2):v.toFixed(2)+" SD";
+    nEntryLab.textContent=kind==="int"?"Enter total N":"Enter n (per group)";nEntry.setAttribute("aria-label",kind==="int"?"Total sample size (N)":"Sample size per group (n)");
     if(SU){const ok=n===SU.nT&&Math.abs(d-SU.dT)<=SU.tol;matchMsg.textContent=ok?"✓ These are the values of "+SU.txt+".":"Set the sliders to "+SU.txt+".";matchMsg.style.color=ok?"var(--gold)":"var(--muted)";}
     nL.textContent=K.nTxt(n);dL.textContent=fe(d);
     pOut.textContent="Power "+Math.round(pw*100)+"%";
@@ -532,10 +534,10 @@ function powerCard(P){
   const wrap=h("section",{class:"card"},h("h3",{text:"Power check"}),
     h("p",{class:"small muted",text:c.note}),
     SU?null:h("div",{class:"row",style:"align-items:center;margin-bottom:8px"},h("label",{for:"pk",class:"muted small",text:"Design"}),kindSel),
-    h("div",{class:"pwgrid"},h("div",null,h("label",{for:"pn",class:"small muted",text:kind==="int"?"Total participants (N)":"Sample size"}),nS,h("div",{class:"n-entry-row"},h("label",{for:"pNEntry",class:"small muted",text:"Enter N"}),nEntry),nEntryError,nL),h("div",null,dLab,dS,dL)),
+    h("div",{class:"pwgrid"},h("div",null,h("label",{for:"pn",class:"small muted",text:kind==="int"?"Total participants (N)":"Sample size"}),nS,h("div",{class:"n-entry-row"},nEntryLab,nEntry),nEntryError,nL),h("div",null,dLab,dS,dL)),
     h("div",{class:"row",style:"margin:6px 0 10px"},
       c.pub?h("button",{class:"btn ghost",onclick:()=>{dS.value=Math.max(0.05,+(c.pub/2).toFixed(2));upd();},text:"Try half the published effect"}):null,
-      h("button",{class:"btn ghost",onclick:()=>{kind=c.kind;kindSel.value=c.kind;nS.min=kind==="int"?"8":"5";nS.max=String(SU?SU.nMax:PK[kind].max);nS.step=kind==="int"?"4":"1";nEntry.min=nS.min;nEntry.max=nS.max;nEntry.step=nS.step;nS.value=SU?SU.n0:c.n;nEntry.value=nS.value;dS.value=SU?SU.d0:c.d;dLab.textContent=PK[kind].eff;upd();},text:"Reset"})),
+      h("button",{class:"btn ghost",onclick:()=>{kind=c.kind;if(!SU)kindSel.value=c.kind;nS.min=kind==="int"?"8":"5";nS.max=String(SU?SU.nMax:PK[kind].max);nS.step=kind==="int"?"4":"1";nEntry.min=nS.min;nEntry.max=nS.max;nEntry.step=nS.step;nS.value=SU?SU.n0:c.n;nEntry.value=nS.value;dS.value=SU?SU.d0:c.d;dLab.textContent=PK[kind].eff;upd();},text:"Reset"})),
     matchMsg,challenge,pOut,bar,h("div",{class:"small muted",style:"text-align:right",text:"line = 80% target"}),info);
   upd();return wrap;
 }
