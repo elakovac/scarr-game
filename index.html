@@ -65,16 +65,15 @@ input[type=range]{width:100%;accent-color:var(--hoax)}
   <main id="app" aria-live="polite"></main>
   <footer class="muted small" style="margin-top:28px">
     <details>
-      <summary>Sources for the five papers</summary>
+      <summary>Sources for the four papers</summary>
       <ul>
         <li>Hsee, C. K. (1998). Less is better: When low-value options are valued more highly than high-value options. <i>Journal of Behavioral Decision Making, 11</i>(2), 107–121. Replications: Klein, R. A., et al. (2018). Many Labs 2. <i>Advances in Methods and Practices in Psychological Science, 1</i>(4), 443–490. Vonasch, A. J., et al. (2023). &ldquo;Less is better&rdquo; in separate evaluations versus &ldquo;more is better&rdquo; in joint evaluations: Mostly successful close replication and extension of Hsee (1998). <i>Collabra: Psychology, 9</i>(1).</li>
         <li>Kay, A. C., &amp; Ross, L. (2003). The perceptual push. <i>Journal of Experimental Social Psychology, 39</i>(6), 634–643. Replication: Belaus, A., Reyna, C., &amp; Freidin, E. (2018). Testing the effect of cooperative/competitive priming on the Prisoner's Dilemma. A replication study. <i>PLoS ONE, 13</i>(12), e0209263.</li>
         <li>Mussweiler, T., &amp; Englich, B. (2005). Subliminal anchoring: Judgmental consequences and underlying mechanisms. <i>Organizational Behavior and Human Decision Processes, 98</i>, 133–143. Replication: Röseler, L., et al. (2021). Evidence against subliminal anchoring: Two close, highly powered, preregistered, and failed replication attempts. <i>Journal of Experimental Social Psychology, 92</i>, 104066.</li>
         <li>Johansson, P., Hall, L., Sikström, S., &amp; Olsson, A. (2005). Failure to detect mismatches between intention and outcome in a simple decision task. <i>Science, 310</i>, 116–119. Replication: Taya, F., Gupta, S., Farber, I., &amp; Mullette-Gillman, O. A. (2014). Manipulation detection and preference alterations in a choice blindness paradigm. <i>PLoS ONE, 9</i>(9), e108515. Also: Hall, L., Johansson, P., Tärning, B., Sikström, S., &amp; Deutgen, T. (2010). Magic at the marketplace: Choice blindness for the taste of jam and the smell of tea. <i>Cognition</i>.</li>
-        <li>Wiltermuth, S. S., &amp; Heath, C. (2009). Synchrony and cooperation. <i>Psychological Science, 20</i>(1), 1–5. Replication: Schachner, A., &amp; Garvin, C. (2010), as described in Atwood, S., Schachner, A., &amp; Mehr, S. A. (2022). Expectancy effects threaten the inferential validity of synchrony-prosociality research.</li>
         <li>Tyner, A. H., et al. (2026). SCORE replicability study. <i>Nature, 652</i>, 143–150. Source of the 49% figure. Chambers, C. (2017). <i>The Seven Deadly Sins of Psychology</i>. Princeton University Press.</li>
       </ul>
-      <p>Two of these five replicated. They were chosen to illustrate the reasons in Chambers' chapter on unreliability, so they are not a random sample of psychology.</p>
+      <p>Two of these four replicated. They were chosen to illustrate the reasons in Chambers' chapter on unreliability, so they are not a random sample of psychology.</p>
     </details>
   </footer>
 </div>
@@ -119,13 +118,12 @@ const PAPERS=[
  cite:"Mussweiler, T., & Englich, B. (2005). Organizational Behavior and Human Decision Processes, 98, 133–143.",
  reveals:[
   {h:"The claim",p:["Numbers flashed so briefly that you cannot consciously see them still bias your estimates. People who saw a high hidden number should estimate the price of a car as higher than people who saw a low one. That is, subliminal anchoring exists."]},
-  {h:"The statistical claim",p:["Participants did not differ from chance when detecting the prime, t(40) = .19, p > 0.8. Therefore, the authors concluded that they were not conscious of its presentation."]},
-  {h:"The original finding",p:["Participants who were shown the high anchor estimated the car price higher than participants shown the low anchor."],
-   stats:[["High anchor","Mean estimate 21,219 Euro"],["Low anchor","Mean estimate 17,150 Euro"],["Test","t(39) = 2.02, p < .05, r = .31"]]}],
+  {h:"Sections of the methodology",p:["\u201cSpecifically, we would ask participants to think about a specific target. At the same time we would present them with a series of varying symbols on the computer screen and would subsequently ask them a number of questions concerning the target and the presented symbols.\u201d"]},
+  {h:"The findings",p:["Anchor effect: participants who were shown the high anchor estimated the car price higher than participants shown the low anchor, t(39) = 2.02, p < 0.05.","Manipulation check: participants did not differ from chance when detecting the prime, t(40) = .19, p > 0.8. Therefore, the authors concluded that they were not conscious of its presentation."]}],
  calc:null,
  outcome:false,
  verdict:"Did not replicate (neither the anchoring nor the null result)",
- key:["Two preregistered replications found no anchoring effect: d = −0.15 in Study 1 (N = 165), against 0.69 originally.", "Pooled with the originals, the effect shrank to d = 0.12.", "The numbers were not subliminal for everyone: participants identified more than chance."],
+ key:["Two preregistered replications found no anchoring effect: d = \u22120.15 in Study 1 (N = 165), against 0.69 originally.","Participants could see the numbers: they identified more than chance, so they were not subliminal for everyone.","The original methods were too vague to reproduce closely, and the original materials were no longer available."],
  rep:"Röseler et al. (2021) ran two close, preregistered replications. In Study 1 (N = 165, power above 99.9% for the original d = 0.69) the high-anchor group did not estimate higher; if anything the difference went the other way, t(135) = −0.96, d = −0.15. Pooled with the original studies the effect was d = 0.12. The detection check did not replicate either: participants identified more than 5 of 10 numbers (M = 5.73, SD = 1.66), t(164) = 5.63, p < .001, so the numbers were not subliminal for everyone. The replication team also reported that the original materials were no longer available.",
  lesson:"Chambers' reason 4: statistical fallacies",
  learn:"Failing to find a significant difference is not evidence that there is none. To claim the numbers were invisible, you need evidence for absence, such as an equivalence test or a Bayes factor, not just p > .05.",
@@ -146,28 +144,11 @@ const PAPERS=[
  rep:"Taya et al. (2014) used a computerised version instead of the card trick, with a Singaporean sample. With 32 participants and 160 swapped trials, 16.9% (27 trials) were noticed on the spot, consistent with the original 13%. The authors describe it as replicating choice blindness, though they changed the procedure (computerised presentation, typed explanations), so it is not a pure replication. Other teams have found the same pattern with other stimuli: in a study with jam and tea (Hall et al., 2010), no more than a third of swapped trials were detected.",
  lesson:"A tricky one: looks fragile, but replicates",
  learn:"A surprising result with some methodological weak spots can still be real. A different team, a different method and a different sample found the same thing. Weak spots raise the risk; they do not decide the outcome.",
- cues:["A manual card trick is hard to repeat exactly, yet the effect did not depend on it","The replication used a computer instead of a card trick","Surprising does not mean fragile"]},
-{id:"sync",tag:"Synchrony",
- title:"Synchrony and cooperation",
- cite:"Wiltermuth, S. S., & Heath, C. (2009). Psychological Science, 20(1), 1–5.",
- reveals:[
-  {h:"The claim",p:["Acting in sync with other people makes you more cooperative. People who sang and moved together in time should contribute more tokens to a shared account than people who did the same out of sync."]},
-  {h:"The original report",p:["The paper reports three experiments, all with more cooperation after synchrony. In Experiment 3, groups of three took part in a public-goods game: in each of five rounds, every person had 10 tokens to put in a shared group account or keep in a private account.","Can you tell from the methods whether the experimenters were blind to the condition and to the hypothesis? Look at what the report says, and at what it leaves out."],
-   stats:[["Experiment 3","105 participants, in groups of three"],["Conditions","Four, including synchronous and asynchronous singing and moving"],["Measure","Tokens put in the shared account"],["Experimenter blinding","The report does not say"]]},
-  {h:"The test",p:["Schachner and Garvin (2010) re-ran the Experiment 3 manipulation twice, this time with experimenters who did not know which condition people were in.","If the experimenters are blind to the condition, will synchrony still increase cooperation?"]}],
- calc:null,
- outcome:false,
- verdict:"Did not replicate with blind experimenters",
- key:["With experimenters blind to the condition, synchrony did not increase cooperation.", "A 2022 review found most synchrony studies do not control for experimenter bias, and replications with added controls failed."],
- rep:"With experimenters who were naive to the condition, Schachner and Garvin (2010) found that synchrony did not increase cooperation (nor conformity, trust, similarity or feeling of being on the same team). That makes experimenter expectancy a plausible concern, but the result alone cannot show that expectancy caused the original effect. A later review (Atwood, Schachner & Mehr, 2022) found that most published synchrony studies do not adequately control for experimenter bias, and that several independent replications with added controls failed to find the original effects.",
- lesson:"Chambers' reason 3: failure to disclose methods",
- learn:"A replication that adds blinding tests whether an effect holds under that control. When the result changes, it raises questions about the original finding, but more evidence is needed to know why. A methods section that leaves out blinding makes that question impossible to answer from the paper alone.",
- cues:["The report does not say whether experimenters knew the condition","Cooperation was a subtle behavioural outcome that experimenter expectations could nudge","Careful readers can only ask these questions if the methods are written down"],
- qs:[null,null,"If the experimenters are blind to the condition, will synchrony still increase cooperation?"]}
+ cues:["A manual card trick is hard to repeat exactly, yet the effect did not depend on it","The replication used a computer instead of a card trick","Surprising does not mean fragile"]}
 ];
 
 /* Paper order: the two that replicated are not both last */
-const ORDER=["kay","hsee","anchor","choice","sync"];
+const ORDER=["kay","hsee","anchor","choice"];
 PAPERS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 
 /* ---------- pure functions ---------- */
@@ -240,7 +221,7 @@ function viewHome(){
   mount(h("section",{class:"card welcome"},
     h("p",{class:"tag",text:"A research methods betting game"}),
     h("h2",{class:"welcome-title",text:"Can you spot which findings hold up?"}),
-    h("p",{class:"welcome-lead",text:"Read five published psychology claims, examine the evidence one piece at a time, and bet whether each result replicated."}),
+    h("p",{class:"welcome-lead",text:"Read four published psychology claims, examine the evidence one piece at a time, and bet whether each result replicated."}),
     h("h3",{text:"How to play"}),
     h("div",{class:"steps"},
       h("div",null,h("b",{text:"1  Start with the claim"}),h("span",{class:"muted",text:"Read the paper title and its claim, then place your first bet."})),
@@ -596,8 +577,8 @@ function viewFinal(){
     h("section",{class:"card"},h("h2",{text:"Your team’s score"}),
       h("ol",{class:"lb"},rows.map((r,i)=>h("li",null,h("span",{class:"rk",text:String(i+1)}),h("span",{class:"nm",text:r.name}),h("span",{class:"sc",text:fmt(r.tot)+" chips"}),h("span",{class:"small muted",text:"won "+r.gain+", lost "+r.loss+" (chips count ×1, ×2, ×3 by bet)"}))))),
     h("section",{class:"card"},h("h2",{text:"Did more evidence help?"}),
-      h("p",{class:"muted small",text:"Share of your team's chips that were on the right side across all five papers."}),bars,
-      h("p",{text:diff==null?"Not enough bets to compare.":diff>5?"The extra evidence moved chips toward the right side by "+Math.round(diff)+" percentage points. Sample sizes, effect sizes and methods sections carry real information about which findings will hold up.":diff<-5?"The extra evidence moved chips toward the wrong side by "+Math.round(-diff)+" percentage points. With only five papers that can happen: the cues raise or lower risk, but they do not decide the outcome.":"The extra evidence barely changed where the chips went. With only five papers that is not unusual: the cues shift the odds but do not decide the outcome."})),
+      h("p",{class:"muted small",text:"Share of your team's chips that were on the right side across all four papers."}),bars,
+      h("p",{text:diff==null?"Not enough bets to compare.":diff>5?"The extra evidence moved chips toward the right side by "+Math.round(diff)+" percentage points. Sample sizes, effect sizes and methods sections carry real information about which findings will hold up.":diff<-5?"The extra evidence moved chips toward the wrong side by "+Math.round(-diff)+" percentage points. With only four papers that can happen: the cues raise or lower risk, but they do not decide the outcome.":"The extra evidence barely changed where the chips went. With only four papers that is not unusual: the cues shift the odds but do not decide the outcome."})),
     h("section",{class:"card"},h("h2",{text:"Your team's bets"}),
       h("div",{class:"scroll"},h("table",null,h("thead",null,h("tr",null,h("th",{text:"Paper"}),h("th",{text:"Chips on REAL, bet 1"}),h("th",{text:"Chips on REAL, final bet"}),h("th",{text:"What happened"}))),h("tbody",null,crowd)))),
     h("section",{class:"card"},h("h2",{text:"Take home"}),
@@ -605,7 +586,7 @@ function viewFinal(){
         h("li",{text:"Direct replications are rare, so a finding in print is a starting point. An unreplicated one deserves caution."}),
         h("li",{text:"Small samples are a warning sign, especially for interactions: Kay and Ross had about 14 people per condition."}),
         h("li",{text:"\"Not significant\" is not \"no effect\". The subliminal anchoring paper treated p > .80 as proof that the numbers were invisible, and the replication found people could see them."}),
-        h("li",{text:"Missing methods details make a study hard to check: no information on blinding in the synchrony paper, and no original materials for the anchoring team."}),
+        h("li",{text:"Missing methods details make a study hard to check: the anchoring paper's methods were too vague to reproduce closely, and its original materials were no longer available."}),
         h("li",{text:"Surprising does not mean false. Choice blindness had weak spots but replicated with a different method."}),
         h("li",{text:"Low power is why so many original results are overestimates, which is the next question to ask of any single study."})),
       h("div",{class:"row",style:"margin-top:12px"},h("button",{class:"btn",onclick:()=>{toolPollAnswer="";toolGuideRevealed=false;S=fresh();save();render();},text:"Play again"}),h("button",{class:"btn ghost",onclick:()=>{S.screen="play";S.pi=PAPERS.length-1;save();render();},text:"Back to the last paper"}))));
@@ -617,10 +598,11 @@ const restored=load();
 S=restored||fresh();
 const needsOrderMigration=!!(restored&&restored.orderVersion!==1);
 if(needsOrderMigration){
-  const oldOrder=["hsee","kay","anchor","choice","sync"],activeId=oldOrder[S.pi]||"hsee";
+  const oldOrder=["hsee","kay","anchor","choice"],activeId=oldOrder[S.pi]||"hsee";
   const remap=source=>{const target={};oldOrder.forEach((id,oldIndex)=>{const newIndex=ORDER.indexOf(id);if(Object.prototype.hasOwnProperty.call(source,oldIndex))target[newIndex]=source[oldIndex];});return target;};
   S.bets=remap(S.bets||{});S.rev=remap(S.rev||{});S.pi=Math.max(0,ORDER.indexOf(activeId));S.orderVersion=1;
 }
+if(S.pi>=PAPERS.length)S.pi=PAPERS.length-1;
 if(!Array.isArray(S.teams)||!S.teams.length)S.teams=["Team 1"];
 if(S.teams.length>1){S.teams=S.teams.slice(0,1);S.cur=(S.cur||[]).slice(0,1);for(const pi in S.bets)S.bets[pi]=(S.bets[pi]||[]).slice(0,1);S.board=false;save();}
 if(S.screen==="play"&&(!S.cur||S.cur.length!==S.teams.length||typeof S.cur[0]!=="object"))S.cur=blankCur();
