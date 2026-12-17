@@ -87,10 +87,10 @@ const PAPERS=[
  cite:"Hsee, C. K. (1998). Journal of Behavioral Decision Making, 11(2), 107–121.",
  reveals:[
   {h:"The claim",p:["Giving a cheaper gift can make you seem more generous."]},
-  {h:"The design",p:["Each participant evaluated only one gift, together with the price range for that kind of gift: scarves in the store ran from $5 to $50, coats from $50 to $500. So the scarf was expensive for a scarf, and the coat was cheap for a coat."]},
+  {h:"The design",fig:"hsee",p:["Each participant evaluated only one gift, together with the price range for that kind of gift: scarves in the store ran from $5 to $50, coats from $50 to $500. So the scarf was expensive for a scarf, and the coat was cheap for a coat."]},
   {h:"The original finding",p:["People who judged someone giving a $45 scarf rated that giver as more generous than people who judged someone giving a $55 coat.","Do the design and the evidence support the claim?"],
    stats:[["Participants (N)","83"],["Effect size","d = 0.69, 95% CI [0.24, 1.13]"],["Significance","p = .002"]]}],
- calc:null,
+ calc:{kind:"two",n:15,d:0.3,pub:0.69,note:"Question: how often would a study this size find a real effect of this size? The original study had 83 participants, about 42 per group, and reported an effect of d = 0.69. Use the sliders to set the original study's values and read the power, then try half the published effect."},
  outcome:true,
  verdict:"Replicated",
  key:["Many Labs 2 re-ran it with 7,646 participants and found the effect again: d = 0.78 (original 0.69).", "A separate preregistered replication (N = 403) also supported it."],
@@ -355,6 +355,7 @@ function viewPlay(){
       R.p.map(t=>h("p",{text:t})),
       R.ul?h("ul",{style:"margin:0 0 8px;padding-left:22px"},R.ul.map(t=>h("li",{text:t,style:"margin-bottom:6px"}))):h("span"),
       R.img?h("figure",{style:"margin:12px 0 0"},h("img",{src:R.img.src,alt:R.img.alt,style:"max-width:100%;max-height:30vh;width:auto;height:auto;border-radius:8px"}),h("figcaption",{class:"small muted",text:R.img.cap})):h("span"),
+      R.fig==="hsee"?hseeFigure():h("span"),
       R.quiz?quizBlock(P,R.quiz):h("span"),
       R.stats&&!(P.id==="kay"&&i===1)?h("dl",{class:"stats"},R.stats.map(r=>[h("dt",{text:r[0]}),h("dd",{text:r[1]})])):null,
       P.id==="kay"&&i===1?kayFindingViz():null)];
@@ -363,6 +364,18 @@ function viewPlay(){
     nodes.push(h("div",{class:"stage"},h("div",{class:"stage-info"},info),h("div",{class:"stage-bet"},betCard(P))));
   }else{nodes.push(resultCard(P));}
   mount(...nodes);
+}
+function hseeFigure(){
+  const side=(grp,n,emoji,name,price,lo,hi)=>{
+    const pos=Math.max(0,Math.min(100,(price-lo)/(hi-lo)*100));
+    return h("div",{class:"hf-card"},h("h4",{text:"Group "+grp+" (n ≈ "+n+")"}),h("div",{class:"hf-ico","aria-hidden":"true",text:emoji}),h("div",{class:"hf-name",text:"$"+price+" "+name}),
+      h("div",{class:"hf-bar"},h("i",{style:"width:"+pos+"%"}),h("b",{style:"left:"+pos+"%"},h("span",{text:"$"+price}))),
+      h("div",{class:"hf-rng"},h("span",{text:"$"+lo}),h("span",{text:"$"+hi})),
+      h("div",{class:"small muted",text:"Shown to participants: store range $"+lo+"–$"+hi}));
+  };
+  return h("figure",{class:"hf","aria-label":"Design: Group A judged a $45 scarf in a $5 to $50 range, Group B a $55 coat in a $50 to $500 range"},
+    h("div",{class:"hf-row"},side("A",42,"🧣","Scarf",45,5,50),h("div",{class:"hf-or",text:"OR"}),side("B",41,"🧥","Coat",55,50,500)),
+    h("p",{class:"small",style:"text-align:center;margin:8px 0 0"},h("b",{text:"Task: "}),'Rate "How generous is this gift-giver?" (1 to 7)'));
 }
 const QZ={};
 function quizBlock(P,Q){
@@ -379,7 +392,7 @@ function quizBlock(P,Q){
 }
 function betCard(P){
   const stageNames=["Bet 1 of 3: after the claim (chips count ×1)","Bet 2 of 3: after the original finding (chips count ×2)","Final bet: after the method check (chips count ×3)"];
-  const btnText=["Lock bets and show the original finding","Lock bets and show the method","Lock final bets and reveal the result"];
+  const btnText=[0,1,2].map(i=>i<2?"Lock bets and show "+(P.reveals[i+1].h.charAt(0).toLowerCase()+P.reveals[i+1].h.slice(1)):"Lock final bets and reveal the result");
   const rows=S.teams.map((name,t)=>{
     const left=CHIPS-chipsUsed(S.bets[S.pi][t],S.st);
     const c=S.cur[t];if(c.n>left)c.n=left;
@@ -453,11 +466,12 @@ const PK={
   int:{lab:"2 × 2 interaction (total N)",max:400,eff:"Interaction size: how much one effect differs from the other, in SD",unit:"SD",nTxt:n=>"N = "+n+" in total ("+(Math.round(n/4*10)/10)+" per condition)",who:"participants in total"}
 };
 function powerCard(P){
-  const c=P.calc;let kind=c.kind,n=P.id==="kay"?20:c.n,d=P.id==="kay"?0.4:c.d;
+  const SU={kay:{n0:20,d0:0.4,nT:56,dT:1.18,nMax:150,tol:0.02,unit:"SD",txt:"the original study: N = 56 and an interaction size of 1.18 SD"},hsee:{n0:15,d0:0.3,nT:42,dT:0.69,nMax:100,tol:0.02,unit:"d",txt:"the original study: n = 42 per group and an effect of d = 0.69"}}[P.id];
+  const c=P.calc;let kind=c.kind,n=SU?SU.n0:c.n,d=SU?SU.d0:c.d;
   const pOut=h("div",{class:"pw-num"});const bar=h("div",{class:"pw-bar"},h("i"),h("u"));
   const info=h("p",{class:"small"});
-  const nS=h("input",{type:"range",id:"pn",min:kind==="int"?"8":"5",max:String(P.id==="kay"?150:PK[kind].max),step:kind==="int"?"4":"1",value:n});
-  const nEntry=h("input",{type:"number",id:"pNEntry",min:kind==="int"?"8":"5",max:String(P.id==="kay"?150:PK[kind].max),step:kind==="int"?"4":"1",value:n,inputmode:"numeric","aria-label":"Total sample size"});
+  const nS=h("input",{type:"range",id:"pn",min:kind==="int"?"8":"5",max:String(SU?SU.nMax:PK[kind].max),step:kind==="int"?"4":"1",value:n});
+  const nEntry=h("input",{type:"number",id:"pNEntry",min:kind==="int"?"8":"5",max:String(SU?SU.nMax:PK[kind].max),step:kind==="int"?"4":"1",value:n,inputmode:"numeric","aria-label":"Total sample size"});
   const matchMsg=h("p",{class:"small",role:"status","aria-live":"polite",style:"margin:6px 0"});
   const nEntryError=h("p",{class:"small warn",role:"alert"});
   const dS=h("input",{type:"range",id:"pd",min:"0.05",max:"1.5",step:"0.01",value:d});
@@ -499,13 +513,13 @@ function powerCard(P){
     h("span",null,h("i",{class:"plan"}),"Replication target N = 202"),
     h("span",null,h("i",{class:"recruited"}),"Replication N = 346"));
   const viz=h("section",{class:"power-viz"},design,vizTitle,vizNote,svg,refLegend,h("div",{class:"small muted",text:"Total sample size (N), log scale · dashed horizontal line = 80% power"}),h("h3",{text:"Imagine running the study 100 times"}),h("p",{class:"small muted",text:"Each dot is one simulated study. Green means p < .05; muted means it missed the effect, even though the assumed effect is real."}),dots,simSummary);
-  const kindSel=h("select",{id:"pk",onchange:e=>{kind=e.target.value;nS.min=kind==="int"?"8":"5";nS.max=String(P.id==="kay"?150:PK[kind].max);nS.step=kind==="int"?"4":"1";nEntry.min=nS.min;nEntry.max=nS.max;nEntry.step=nS.step;if(+nS.value>PK[kind].max)nS.value=PK[kind].max;if(+nS.value<+nS.min)nS.value=nS.min;nEntry.value=nS.value;dLab.textContent=PK[kind].eff;upd();}},
+  const kindSel=h("select",{id:"pk",onchange:e=>{kind=e.target.value;nS.min=kind==="int"?"8":"5";nS.max=String(SU?SU.nMax:PK[kind].max);nS.step=kind==="int"?"4":"1";nEntry.min=nS.min;nEntry.max=nS.max;nEntry.step=nS.step;if(+nS.value>PK[kind].max)nS.value=PK[kind].max;if(+nS.value<+nS.min)nS.value=nS.min;nEntry.value=nS.value;dLab.textContent=PK[kind].eff;upd();}},
     Object.keys(PK).map(k=>h("option",{value:k,selected:k===kind,text:PK[k].lab})));
   function upd(){
     n=+nS.value;d=+dS.value;const pw=power(n,d,kind);const K=PK[kind];
     if(P.id==="kay"&&d!==challengeEffect){challengeEffect=d;if(!guessInput.value){}else guessFeedback.textContent="The assumed interaction size changed. Check your estimate again.";challengeEffect=d;}
     const fe=v=>K.unit==="d"?"d = "+v.toFixed(2):v.toFixed(2)+" SD";
-    if(P.id==="kay"){const ok=n===56&&Math.abs(d-1.18)<=0.02;matchMsg.textContent=ok?"✓ These are the original study's values: 56 participants and an interaction size of 1.18 SD.":"Set the sliders to the original study: N = 56 and an interaction size of 1.18 SD.";matchMsg.style.color=ok?"var(--gold)":"var(--muted)";}
+    if(SU){const ok=n===SU.nT&&Math.abs(d-SU.dT)<=SU.tol;matchMsg.textContent=ok?"✓ These are the values of "+SU.txt+".":"Set the sliders to "+SU.txt+".";matchMsg.style.color=ok?"var(--gold)":"var(--muted)";}
     nL.textContent=K.nTxt(n);dL.textContent=fe(d);
     pOut.textContent="Power "+Math.round(pw*100)+"%";
     bar.firstChild.style.width=(pw*100)+"%";bar.lastChild.style.left="80%";
@@ -536,11 +550,11 @@ function powerCard(P){
   dS.addEventListener("input",upd);
   const wrap=h("section",{class:"card"},h("h3",{text:"Power check"}),
     h("p",{class:"small muted",text:c.note}),
-    P.id==="kay"?null:h("div",{class:"row",style:"align-items:center;margin-bottom:8px"},h("label",{for:"pk",class:"muted small",text:"Design"}),kindSel),
+    SU?null:h("div",{class:"row",style:"align-items:center;margin-bottom:8px"},h("label",{for:"pk",class:"muted small",text:"Design"}),kindSel),
     h("div",{class:"pwgrid"},h("div",null,h("label",{for:"pn",class:"small muted",text:kind==="int"?"Total participants (N)":"Sample size"}),nS,h("div",{class:"n-entry-row"},h("label",{for:"pNEntry",class:"small muted",text:"Enter N"}),nEntry),nEntryError,nL),h("div",null,dLab,dS,dL)),
     h("div",{class:"row",style:"margin:6px 0 10px"},
       c.pub?h("button",{class:"btn ghost",onclick:()=>{dS.value=Math.max(0.05,+(c.pub/2).toFixed(2));upd();},text:"Try half the published effect"}):null,
-      h("button",{class:"btn ghost",onclick:()=>{kind=c.kind;kindSel.value=c.kind;nS.min=kind==="int"?"8":"5";nS.max=String(P.id==="kay"?150:PK[kind].max);nS.step=kind==="int"?"4":"1";nEntry.min=nS.min;nEntry.max=nS.max;nEntry.step=nS.step;nS.value=P.id==="kay"?20:c.n;nEntry.value=nS.value;dS.value=P.id==="kay"?0.4:c.d;dLab.textContent=PK[kind].eff;upd();},text:"Reset"})),
+      h("button",{class:"btn ghost",onclick:()=>{kind=c.kind;kindSel.value=c.kind;nS.min=kind==="int"?"8":"5";nS.max=String(SU?SU.nMax:PK[kind].max);nS.step=kind==="int"?"4":"1";nEntry.min=nS.min;nEntry.max=nS.max;nEntry.step=nS.step;nS.value=SU?SU.n0:c.n;nEntry.value=nS.value;dS.value=SU?SU.d0:c.d;dLab.textContent=PK[kind].eff;upd();},text:"Reset"})),
     matchMsg,challenge,pOut,bar,h("div",{class:"small muted",style:"text-align:right",text:"line = 80% target"}),info);
   upd();return wrap;
 }
@@ -732,6 +746,16 @@ h2{color:var(--gold)}
 .paper{padding:10px 16px!important;margin-bottom:10px!important}.paper .ttl{font-size:clamp(24px,3.2vw,36px)!important;line-height:1.15!important;margin:4px 0 6px!important}.betstrip{margin:4px 0 12px;color:var(--gold)}.betstrip span{font-size:.6em;color:var(--muted);letter-spacing:.06em}.paper p{margin:2px 0!important}.locksum{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;align-items:start}.stage .card{margin-bottom:12px}.stage-info,.stage-bet{min-width:0}
 @media (max-width:860px){.stage{grid-template-columns:1fr}}
+.hf{margin:12px 0 0}.hf-row{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
+.hf-card{border:1px solid var(--line);border-radius:8px;padding:10px 12px;text-align:center;background:rgba(255,255,255,.03)}
+.hf-card h4{margin:0 0 2px;font:700 13px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.hf-ico{font-size:34px;line-height:1.1}.hf-name{font:700 20px var(--display);margin:2px 0 14px}
+.hf-bar{position:relative;height:8px;border-radius:4px;background:rgba(255,255,255,.12)}.hf-bar i{display:block;height:100%;border-radius:4px;background:var(--gold)}
+.hf-bar b{position:absolute;top:-4px;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:12px solid var(--gold);transform:translateX(-50%)}
+.hf-bar b span{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font:700 13px var(--display);color:var(--gold);white-space:nowrap}
+.hf-rng{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:4px 0 6px}
+.hf-or{font:700 13px var(--display);color:var(--gold);border:1px solid var(--gold);border-radius:20px;padding:3px 9px}
+@media (max-width:560px){.hf-row{grid-template-columns:1fr}.hf-or{justify-self:center}}
 .btn.ghost.on{background:rgba(232,185,74,.22);border-color:var(--gold)}
 .btn.ghost:disabled{opacity:1;cursor:default}
 .btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline-color:#fff}
