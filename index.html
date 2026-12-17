@@ -24,6 +24,17 @@ html,body{margin:0}body{background:var(--bg);color:var(--ink);font:17px/1.55 var
 .welcome-lead{font-size:clamp(18px,2.4vw,22px);max-width:60ch;color:var(--ink)}
 .welcome h3{margin-top:24px}
 .welcome-note{margin-top:18px}
+.tool-poll{margin-top:22px;padding:16px;border:1px solid rgba(232,185,74,.4);border-radius:8px;background:rgba(232,185,74,.06)}
+.tool-poll h3{margin:0 0 6px}
+.tool-poll p{margin:6px 0 10px}
+.tool-poll textarea{display:block;width:100%;min-height:76px;padding:10px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);font:inherit;resize:vertical}
+.tool-poll textarea:focus-visible{outline:3px solid var(--hoax);outline-offset:2px}
+.tool-guide{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.tool-guide h3{margin:0 0 10px}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.tool-card{padding:12px;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.035)}
+.tool-card b{font:700 16px var(--display);color:var(--gold)}
+.tool-card p{margin:6px 0 0;font-size:14px;color:var(--muted)}
 .mast{padding:22px 0 14px;border-bottom:4px double var(--ink);margin-bottom:18px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 20px}
 .mast h1{font:700 clamp(34px,7vw,60px)/1 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:0}
 .mast h1 span{background:var(--hoax);color:#fff;padding:0 .18em;margin-left:.05em}
@@ -198,6 +209,7 @@ let S=null;
 function fresh(){return{screen:"home",orderVersion:1,teams:["Team 1"],pi:0,st:-1,cur:[{side:null,n:0}],bets:{},rev:{},board:false};}
 function blankCur(){return S.teams.map(()=>({side:null,n:0}));}
 function standings(){return S.teams.map((name,t)=>{let tot=0,n=0;PAPERS.forEach((P,pi)=>{if(S.rev[pi]&&S.bets[pi]){tot+=paperNet(S.bets[pi][t],P.outcome);n++;}});return{name,tot,n};}).sort((a,b)=>b.tot-a.tot);}
+function tokenTotal(t=0){let total=0;PAPERS.forEach((P,pi)=>{if(S.rev[pi]&&S.bets[pi])total+=paperNet(S.bets[pi][t],P.outcome);});return total;}
 function viewBoard(){
   const rows=standings();const done=Object.keys(S.rev).length;const max=Math.max(10,...rows.map(r=>Math.abs(r.tot)));
   mount(h("section",{class:"card board"},
@@ -212,10 +224,13 @@ function ensureBets(pi){if(!S.bets[pi])S.bets[pi]=S.teams.map(()=>[null,null,nul
 function h(tag,props,...kids){const e=document.createElement(tag);for(const k in (props||{})){const v=props[k];if(k==="class")e.className=v;else if(k==="text")e.textContent=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(v===true)e.setAttribute(k,"");else if(v!==false&&v!=null)e.setAttribute(k,v);}for(const c of kids.flat(Infinity)){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(c));}return e;}
 const app=document.getElementById("app");
 function mount(...nodes){app.replaceChildren(...nodes);window.scrollTo({top:0});}
+let toolPollAnswer="",toolGuideRevealed=false;
 
 /* ---------- welcome and setup ---------- */
 function viewHome(){
   const resume=S.homeResume;
+  const setupButton=h("button",{class:"btn",onclick:()=>{S.screen="setup";save();render();},text:"Choose your team name"});
+  const resumeButton=resume?h("button",{class:"btn ghost",onclick:()=>{S.screen=resume;S.homeResume=null;save();render();},text:"Resume saved game"}):null;
   mount(h("section",{class:"card welcome"},
     h("p",{class:"tag",text:"A research methods betting game"}),
     h("h2",{class:"welcome-title",text:"Can you spot which findings hold up?"}),
@@ -228,8 +243,28 @@ function viewHome(){
     h("p",{class:"small muted welcome-note",text:"REAL means the core result was found again in a later study. HOAX means it was not. The evidence appears in stages, so you can change your confidence as you learn more."}),
     h("p",{class:"small muted",text:"A chip on the right side wins one chip; a chip on the wrong side loses one. Bets count ×1, ×2, then ×3. Unbet chips stay safe."}),
     h("div",{class:"row",style:"margin-top:20px"},
-      h("button",{class:"btn",onclick:()=>{S.screen="setup";save();render();},text:"Choose your team name"}),
-      resume?h("button",{class:"btn ghost",onclick:()=>{S.screen=resume;S.homeResume=null;save();render();},text:"Resume saved game"}):null)));
+      setupButton,resumeButton)));
+}
+function toolPollCard(){
+  const toolInput=h("textarea",{id:"toolPoll",rows:"3",maxlength:"500",placeholder:"For example: G*Power for t tests; R for mixed models"});
+  toolInput.value=toolPollAnswer;
+  const nextButton=h("button",{class:"btn",type:"button",disabled:!toolGuideRevealed,onclick:nextPaper,text:"Next paper"});
+  const guide=h("div",{class:"tool-guide",hidden:!toolGuideRevealed},
+    h("h3",{text:"A quick guide to common tools"}),
+    h("div",{class:"tool-grid"},
+      h("div",{class:"tool-card"},h("b",{text:"G*Power"}),h("p",{text:"A graphical starting point for common tests such as t tests, ANOVA, and regression."})),
+      h("div",{class:"tool-card"},h("b",{text:"R: pwr"}),h("p",{text:"Reproducible calculations for standard t tests, proportions, ANOVA, correlations, and regression."})),
+      h("div",{class:"tool-card"},h("b",{text:"WebPower"}),h("p",{text:"A web and R option for a broader set of designs, including two-way ANOVA, mediation, longitudinal, and multilevel models."})),
+      h("div",{class:"tool-card"},h("b",{text:"Simulation (e.g. simr)"}),h("p",{text:"Useful for mixed models and complex designs where a simple formula may not match the planned analysis."}))),
+    h("p",{class:"small muted",text:"There is no single best tool for every study. Match the method to your planned analysis, and justify the effect-size assumption: software cannot choose that for you."}));
+  const revealGuide=h("button",{class:"btn ghost",type:"button",disabled:!toolPollAnswer.trim(),onclick:()=>{toolPollAnswer=toolInput.value;toolGuideRevealed=true;guide.hidden=false;revealGuide.hidden=true;nextButton.disabled=false;},text:"Show the tool guide"});
+  toolInput.addEventListener("input",e=>{toolPollAnswer=e.target.value;revealGuide.disabled=!toolPollAnswer.trim();});
+  return h("section",{class:"card tool-poll"},
+    h("h3",{text:"Before moving on: what tool do you use for power or sample-size planning?"}),
+    h("p",{class:"small muted",text:"Write the tool your group uses and, if you can, the kinds of designs you have used it for. Then reveal the short guide."}),
+    h("label",{for:"toolPoll",class:"small muted",text:"Your group’s answer"}),toolInput,
+    h("div",{class:"row",style:"margin-top:10px"},revealGuide),guide,
+    h("div",{class:"row",style:"margin-top:16px"},nextButton));
 }
 function viewSetup(){
   const teamName=h("input",{type:"text",id:"teamName",value:S.teams[0]||"Team 1",maxlength:"24",style:"width:100%"});
@@ -238,7 +273,7 @@ function viewSetup(){
     h("label",{for:"teamName",class:"small muted",style:"display:block;margin-bottom:6px",text:"Choose a team name"}),teamName,
     h("div",{class:"row",style:"margin-top:16px"},
       h("button",{class:"btn ghost",onclick:()=>{S.screen="home";save();render();},text:"Back"}),
-      h("button",{class:"btn",onclick:()=>{const name=teamName.value.trim()||"Team 1";S=fresh();S.teams=[name];S.cur=blankCur();S.screen="play";ensureBets(0);save();render();},text:"Start the game"}))));
+      h("button",{class:"btn",onclick:()=>{const name=teamName.value.trim()||"Team 1";toolPollAnswer="";toolGuideRevealed=false;S=fresh();S.teams=[name];S.cur=blankCur();S.screen="play";ensureBets(0);save();render();},text:"Start the game"}))));
 }
 
 /* ---------- play ---------- */
@@ -293,7 +328,7 @@ function viewPlay(){
     h("div",{class:"row",style:"justify-content:space-between;align-items:baseline"},h("h3",{text:"Paper "+(S.pi+1)+" of "+PAPERS.length}),h("span",{class:"tag",text:P.tag})),
     h("p",{class:"hl ttl",text:P.title}),
     h("p",{class:"muted small",text:P.cite}));
-  const nodes=[h("div",{class:"row",style:"justify-content:flex-start;align-items:center;margin-bottom:16px"},prog),paper];
+  const nodes=[h("div",{class:"row",style:"justify-content:space-between;align-items:center;margin-bottom:16px"},prog,h("div",{class:"tag","aria-live":"polite",text:"Token score: "+fmt(tokenTotal())})),paper];
   if(S.st<0&&!revealed){
     nodes.push(h("section",{class:"card"},h("h3",{text:"No bets yet"}),
       h("p",{text:"This is the title of a published paper. Does it sound like something that holds up? You will not bet on it yet. Evidence arrives in three steps, with a bet after each."}),
@@ -311,7 +346,7 @@ function viewPlay(){
   }
   if(!revealed&&S.st>0)nodes.push(lockedBetsCard(P));
   if(!revealed){nodes.push(betCard(P));}
-  else{nodes.push(resultCard(P));}
+  else{nodes.push(resultCard(P));if(P.id==="kay")nodes.push(toolPollCard());}
   mount(...nodes);
 }
 function betCard(P){
@@ -384,7 +419,7 @@ function resultCard(P){
     h("div",{class:"scroll"},h("table",null,
       h("thead",null,h("tr",null,h("th",{text:"Team"}),h("th",{text:"Bet 1 (claim)"}),h("th",{text:"Bet 2 (finding)"}),h("th",{text:"Final bet (method)"}),h("th",{text:"Net chips"}))),
       h("tbody",null,rows))),
-    h("div",{class:"row",style:"margin-top:14px"},h("button",{class:"btn",onclick:nextPaper,text:S.pi<PAPERS.length-1?"Next paper":"See final scores"})));
+    P.id==="kay"?null:h("div",{class:"row",style:"margin-top:14px"},h("button",{class:"btn",onclick:nextPaper,text:S.pi<PAPERS.length-1?"Next paper":"See final scores"})));
 }
 
 /* ---------- power card ---------- */
@@ -534,7 +569,7 @@ function viewFinal(){
         h("li",{text:"Missing methods details make a study hard to check: no information on blinding in the synchrony paper, and no original materials for the anchoring team."}),
         h("li",{text:"Surprising does not mean false. Choice blindness had weak spots but replicated with a different method."}),
         h("li",{text:"Low power is why so many original results are overestimates, which is the next question to ask of any single study."})),
-      h("div",{class:"row",style:"margin-top:12px"},h("button",{class:"btn",onclick:()=>{S=fresh();save();render();},text:"Play again"}),h("button",{class:"btn ghost",onclick:()=>{S.screen="play";S.pi=PAPERS.length-1;save();render();},text:"Back to the last paper"}))));
+      h("div",{class:"row",style:"margin-top:12px"},h("button",{class:"btn",onclick:()=>{toolPollAnswer="";toolGuideRevealed=false;S=fresh();save();render();},text:"Play again"}),h("button",{class:"btn ghost",onclick:()=>{S.screen="play";S.pi=PAPERS.length-1;save();render();},text:"Back to the last paper"}))));
 }
 
 /* ---------- router ---------- */
