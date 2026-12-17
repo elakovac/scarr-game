@@ -260,8 +260,8 @@ function toolPollCard(){
   const revealGuide=h("button",{class:"btn ghost",type:"button",disabled:!toolPollAnswer.trim(),onclick:()=>{toolPollAnswer=toolInput.value;toolGuideRevealed=true;guide.hidden=false;revealGuide.hidden=true;nextButton.disabled=false;},text:"Show the tool guide"});
   toolInput.addEventListener("input",e=>{toolPollAnswer=e.target.value;revealGuide.disabled=!toolPollAnswer.trim();});
   return h("section",{class:"card tool-poll"},
-    h("h3",{text:"Before moving on: what tool do you use for power or sample-size planning?"}),
-    h("p",{class:"small muted",text:"Write the tool your group uses and, if you can, the kinds of designs you have used it for. Then reveal the short guide."}),
+    h("h3",{text:"When you plan a study for a research proposal or coursework project, what tool do you use to calculate power or choose a sample size?"}),
+    h("p",{class:"small muted",text:"Think about tools you have used during your studies. Name the tool and, if you can, the kind of study or analysis you used it for. If you have not used one yet, just write “not used one yet.” Then reveal the short guide."}),
     h("label",{for:"toolPoll",class:"small muted",text:"Your group’s answer"}),toolInput,
     h("div",{class:"row",style:"margin-top:10px"},revealGuide),guide,
     h("div",{class:"row",style:"margin-top:16px"},nextButton));
