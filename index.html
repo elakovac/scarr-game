@@ -93,6 +93,7 @@ const PAPERS=[
  calc:null,
  outcome:true,
  verdict:"Replicated",
+ key:["Many Labs 2 re-ran it with 7,646 participants and found the effect again: d = 0.78 (original 0.69).", "A separate preregistered replication (N = 403) also supported it."],
  rep:"Many Labs 2 (Klein et al., 2018) re-ran the scarf-versus-coat experiment in 7,646 participants and found the effect: d = 0.78, 95% CI [0.74, 0.83], slightly larger than the original d = 0.69. A separate preregistered close replication of three studies from the same paper (Vonasch et al., 2023; N = 403) also supported the less-is-better effect.",
  lesson:"What a solid study looks like",
  learn:"A clear manipulation, a decent sample for the effect size, and an interval that stays away from zero. Not every published finding is shaky.",
@@ -105,9 +106,10 @@ const PAPERS=[
   {h:"The original finding",p:["The original study found a statistically significant interaction between the prime (cooperative vs competitive reminders) and task order (thinking about how to interpret the game before or after saying how you would act). The priming effect was stronger when people had interpreted the situation first."],
    stats:[["Participants (N)","56, spread over four conditions"],["Reported result","Significant interaction"]]},
   {h:"The design",p:["A 2 × 2 design: prime (cooperative vs competitive) × task order (before vs after). 56 participants over four conditions is about 14 per condition.","An interaction asks whether one effect differs between conditions, and that takes more participants than a simple effect. Use the power check below."]}],
- calc:{kind:"int",n:8,d:1.18,pub:null,note:"Start with the smallest balanced sample for four conditions: N = 8 (2 per condition). Enter the original N = 56 to check its estimated power. The starting interaction size, d ≈ 1.18, is a rough conversion of partial η² = .08, the smallest original effect the replication authors used for planning; it is not a precise estimate of this interaction and may be inflated."},
+ calc:{kind:"int",n:20,d:0.4,pub:null,note:"Question: could a study this size reliably detect this interaction? The original study had 56 participants in total. The replication team planned around an interaction size of 1.18 SD, a rough conversion of the smallest original effect (partial η² = .08), which may be inflated. Use the sliders to set the original study's values and read the power."},
  outcome:false,
  verdict:"Did not replicate",
+ key:["A close replication with 346 participants, more than six times the original, found no interaction: F(1, 340) = 0.310, p = .578.", "A second replication with monetary incentives also found nothing.", "The original had only about 14 people per condition: too few for an interaction."],
  rep:"Belaus, Reyna and Freidin (2018) ran a close replication of the same 2 × 2 design with 346 participants, more than six times the original sample, designed for 95% power. The interaction was not significant: F(1, 340) = 0.310, p = .578. A second replication with monetary incentives also found no evidence for the original effect. The authors note the original materials were not available, but concluded their results question the existence of the original finding.",
  lesson:"Chambers' reason 2: lack of power",
  learn:"A significant interaction in a small study is weak evidence. Interactions need much larger samples than simple effects, and a small study can only reach p < .05 if it happens to overestimate the effect.",
@@ -123,6 +125,7 @@ const PAPERS=[
  calc:null,
  outcome:false,
  verdict:"Did not replicate (neither the anchoring nor the null result)",
+ key:["Two preregistered replications found no anchoring effect: d = −0.15 in Study 1 (N = 165), against 0.69 originally.", "Pooled with the originals, the effect shrank to d = 0.12.", "The numbers were not subliminal for everyone: participants identified more than chance."],
  rep:"Röseler et al. (2021) ran two close, preregistered replications. In Study 1 (N = 165, power above 99.9% for the original d = 0.69) the high-anchor group did not estimate higher; if anything the difference went the other way, t(135) = −0.96, d = −0.15. Pooled with the original studies the effect was d = 0.12. The detection check did not replicate either: participants identified more than 5 of 10 numbers (M = 5.73, SD = 1.66), t(164) = 5.63, p < .001, so the numbers were not subliminal for everyone. The replication team also reported that the original materials were no longer available.",
  lesson:"Chambers' reason 4: statistical fallacies",
  learn:"Failing to find a significant difference is not evidence that there is none. To claim the numbers were invisible, you need evidence for absence, such as an equivalence test or a Bayes factor, not just p > .05.",
@@ -139,6 +142,7 @@ const PAPERS=[
  calc:null,
  outcome:true,
  verdict:"Replicated, with a different method",
+ key:["A computerised repeat in Singapore found it again: most swaps went unnoticed (27 of 160 noticed on the spot).", "Other teams found the same with other items, such as jam and tea.", "The manual card trick was a weak spot, but the effect did not depend on it."],
  rep:"Taya et al. (2014) used a computerised version instead of the card trick, with a Singaporean sample. With 32 participants and 160 swapped trials, 16.9% (27 trials) were noticed on the spot, consistent with the original 13%. The authors describe it as replicating choice blindness, though they changed the procedure (computerised presentation, typed explanations), so it is not a pure replication. Other teams have found the same pattern with other stimuli: in a study with jam and tea (Hall et al., 2010), no more than a third of swapped trials were detected.",
  lesson:"A tricky one: looks fragile, but replicates",
  learn:"A surprising result with some methodological weak spots can still be real. A different team, a different method and a different sample found the same thing. Weak spots raise the risk; they do not decide the outcome.",
@@ -154,6 +158,7 @@ const PAPERS=[
  calc:null,
  outcome:false,
  verdict:"Did not replicate with blind experimenters",
+ key:["With experimenters blind to the condition, synchrony did not increase cooperation.", "A 2022 review found most synchrony studies do not control for experimenter bias, and replications with added controls failed."],
  rep:"With experimenters who were naive to the condition, Schachner and Garvin (2010) found that synchrony did not increase cooperation (nor conformity, trust, similarity or feeling of being on the same team). That makes experimenter expectancy a plausible concern, but the result alone cannot show that expectancy caused the original effect. A later review (Atwood, Schachner & Mehr, 2022) found that most published synchrony studies do not adequately control for experimenter bias, and that several independent replications with added controls failed to find the original effects.",
  lesson:"Chambers' reason 3: failure to disclose methods",
  learn:"A replication that adds blinding tests whether an effect holds under that control. When the result changes, it raises questions about the original finding, but more evidence is needed to know why. A methods section that leaves out blinding makes that question impossible to answer from the paper alone.",
@@ -238,8 +243,8 @@ function viewHome(){
     h("p",{class:"welcome-lead",text:"Read five published psychology claims, examine the evidence one piece at a time, and bet whether each result replicated."}),
     h("h3",{text:"How to play"}),
     h("div",{class:"steps"},
-      h("div",null,h("b",{text:"1  Start with the title"}),h("span",{class:"muted",text:"Make an initial prediction from the paper title and claim."})),
-      h("div",null,h("b",{text:"2  Weigh the evidence"}),h("span",{class:"muted",text:"See the original finding, then inspect the design and a power check."})),
+      h("div",null,h("b",{text:"1  Start with the claim"}),h("span",{class:"muted",text:"Read the paper title and its claim, then place your first bet."})),
+      h("div",null,h("b",{text:"2  Weigh the evidence"}),h("span",{class:"muted",text:"Two more pieces of evidence arrive one at a time, such as the design and the original finding."})),
       h("div",null,h("b",{text:"3  Place your bets"}),h("span",{class:"muted",text:"After each reveal, put up to 10 chips on REAL or HOAX. Later bets count more."}))),
     h("p",{class:"small muted welcome-note",text:"REAL means the core result was found again in a later study. HOAX means it was not. The evidence appears in stages, so you can change your confidence as you learn more."}),
     h("p",{class:"small muted",text:"A chip on the right side wins one chip; a chip on the wrong side loses one. Bets count ×1, ×2, then ×3. Unbet chips stay safe."}),
@@ -331,6 +336,7 @@ function lockedBetsCard(P){
 }
 function viewPlay(){
   const P=PAPERS[S.pi];ensureBets(S.pi);
+  if(S.st<0&&!S.rev[S.pi]){S.st=0;save();}
   const revealed=!!S.rev[S.pi];
   const shown=revealed?3:Math.max(0,S.st+1);
   const prog=h("ol",{class:"prog","aria-label":"Papers"},PAPERS.map((q,i)=>{
@@ -342,16 +348,10 @@ function viewPlay(){
     h("p",{class:"muted small",text:P.cite}),
     lockSummary(revealed));
   const nodes=[h("div",{class:"row",style:"justify-content:space-between;align-items:center;margin-bottom:16px"},prog,h("div",{class:"tag","aria-live":"polite",text:"Token score: "+fmt(tokenTotal())})),paper];
-  if(S.st<0&&!revealed){
-    nodes.push(h("section",{class:"card"},h("h3",{text:"No bets yet"}),
-      h("p",{text:"This is the title of a published paper. Does it sound like something that holds up? You will not bet on it yet. Evidence arrives in three steps, with a bet after each."}),
-      h("div",{class:"row",style:"margin-top:6px"},h("button",{class:"btn",onclick:()=>{S.st=0;save();render();},text:"Reveal 1: the claim"}))));
-    mount(...nodes);return;
-  }
   if(!revealed){
     const i=Math.min(2,Math.max(0,S.st));const R=P.reveals[i];
     const info=[h("section",{class:"card reveal new"},
-      h("h3",{text:"Reveal "+(i+1)+" of 3 · "+R.h}),
+      h("h3",{text:"The evidence"}),
       R.p.map(t=>h("p",{text:t})),
       R.ul?h("ul",{style:"margin:0 0 8px;padding-left:22px"},R.ul.map(t=>h("li",{text:t,style:"margin-bottom:6px"}))):h("span"),
       R.img?h("figure",{style:"margin:12px 0 0"},h("img",{src:R.img.src,alt:R.img.alt,style:"max-width:100%;max-height:30vh;width:auto;height:auto;border-radius:8px"}),h("figcaption",{class:"small muted",text:R.img.cap})):h("span"),
@@ -359,6 +359,7 @@ function viewPlay(){
       R.stats&&!(P.id==="kay"&&i===1)?h("dl",{class:"stats"},R.stats.map(r=>[h("dt",{text:r[0]}),h("dd",{text:r[1]})])):null,
       P.id==="kay"&&i===1?kayFindingViz():null)];
     if(i===2&&P.calc)info.push(P.calc.kind==="prop"?propCard(P):powerCard(P));
+    nodes.push(h("h2",{class:"betstrip"},(i<2?"Bet "+(i+1):"Final bet")+": "+R.h,h("span",{text:"  chips count ×"+STAGE_W[i]})));
     nodes.push(h("div",{class:"stage"},h("div",{class:"stage-info"},info),h("div",{class:"stage-bet"},betCard(P))));
   }else{nodes.push(resultCard(P));}
   mount(...nodes);
@@ -402,7 +403,7 @@ function betCard(P){
       box,
       h("div",{class:"ctl"},bR,bH,minus,nOut,plus));
   });
-  return h("section",{class:"card"},h("h3",{text:stageNames[S.st]}),
+  return h("section",{class:"card"},h("h3",{text:"Place your bets"}),
     h("p",{class:"q",text:(P.qs&&P.qs[S.st])||"Did this finding replicate when it was tested again?"}),
     h("p",{class:"small muted",text:"Put chips on REAL (it replicated) or HOAX (it did not). Chips you do not bet stay safe. Chips from earlier bets are already on the table."}),
     h("div",{class:"bets"},rows),
@@ -433,11 +434,7 @@ function resultCard(P){
   return h("section",{class:"card result "+(o?"real":"hoax")},
     h("div",{class:"stamp",text:o?"REAL":"HOAX"}),
     h("h2",{text:P.verdict}),
-    h("p",{text:P.rep}),
-    h("p",{class:"lesson",text:P.lesson}),
-    h("p",{text:P.learn}),
-    h("h3",{style:"margin-top:14px",text:"What to notice in hindsight"}),
-    h("ul",null,P.cues.map(c=>h("li",{text:c}))),
+    h("ul",{class:"keypts"},(P.key||[P.rep]).map(t=>h("li",{text:t}))),
     P.bayes?bayesBlock(P.bayes):null,
     h("h3",{style:"margin-top:14px",text:"Your chips"}),
     h("div",{class:"trays"},trays),
@@ -456,11 +453,12 @@ const PK={
   int:{lab:"2 × 2 interaction (total N)",max:400,eff:"Interaction size: how much one effect differs from the other, in SD",unit:"SD",nTxt:n=>"N = "+n+" in total ("+(Math.round(n/4*10)/10)+" per condition)",who:"participants in total"}
 };
 function powerCard(P){
-  const c=P.calc;let kind=c.kind,n=P.id==="kay"?8:c.n,d=P.id==="kay"?1.18:c.d;
+  const c=P.calc;let kind=c.kind,n=P.id==="kay"?20:c.n,d=P.id==="kay"?0.4:c.d;
   const pOut=h("div",{class:"pw-num"});const bar=h("div",{class:"pw-bar"},h("i"),h("u"));
   const info=h("p",{class:"small"});
-  const nS=h("input",{type:"range",id:"pn",min:kind==="int"?"8":"5",max:String(PK[kind].max),step:kind==="int"?"4":"1",value:n});
-  const nEntry=h("input",{type:"number",id:"pNEntry",min:kind==="int"?"8":"5",max:String(PK[kind].max),step:kind==="int"?"4":"1",value:n,inputmode:"numeric","aria-label":"Total sample size"});
+  const nS=h("input",{type:"range",id:"pn",min:kind==="int"?"8":"5",max:String(P.id==="kay"?150:PK[kind].max),step:kind==="int"?"4":"1",value:n});
+  const nEntry=h("input",{type:"number",id:"pNEntry",min:kind==="int"?"8":"5",max:String(P.id==="kay"?150:PK[kind].max),step:kind==="int"?"4":"1",value:n,inputmode:"numeric","aria-label":"Total sample size"});
+  const matchMsg=h("p",{class:"small",role:"status","aria-live":"polite",style:"margin:6px 0"});
   const nEntryError=h("p",{class:"small warn",role:"alert"});
   const dS=h("input",{type:"range",id:"pd",min:"0.05",max:"1.5",step:"0.01",value:d});
   const nL=h("output",{for:"pn"});const dL=h("output",{for:"pd"});
@@ -469,7 +467,7 @@ function powerCard(P){
   const guessFeedback=h("p",{class:"small muted",role:"status","aria-live":"polite"});
   const challenge=P.id==="kay"?h("div",{class:"n-challenge"},
     h("h3",{text:"Sample-size challenge"}),
-    h("p",{class:"small",text:"How many participants total would this four-condition study need for 80% power? Enter your estimate, using the assumed interaction size above."}),
+    h("p",{class:"small",text:"How many participants total would this four-condition study need for 80% power? Enter your estimate, using the interaction size set above."}),
     h("div",{class:"row",style:"align-items:center"},h("label",{for:"nGuess",class:"small muted",text:"Your estimated total N"}),guessInput,h("button",{class:"btn ghost",type:"button",onclick:()=>{
       const guess=Number(guessInput.value);
       if(!Number.isInteger(guess)||guess<8||guess>5000||guess%4!==0){guessFeedback.textContent="Enter a total from 8 to 5,000 that can be divided evenly across four conditions.";return;}
@@ -501,12 +499,13 @@ function powerCard(P){
     h("span",null,h("i",{class:"plan"}),"Replication target N = 202"),
     h("span",null,h("i",{class:"recruited"}),"Replication N = 346"));
   const viz=h("section",{class:"power-viz"},design,vizTitle,vizNote,svg,refLegend,h("div",{class:"small muted",text:"Total sample size (N), log scale · dashed horizontal line = 80% power"}),h("h3",{text:"Imagine running the study 100 times"}),h("p",{class:"small muted",text:"Each dot is one simulated study. Green means p < .05; muted means it missed the effect, even though the assumed effect is real."}),dots,simSummary);
-  const kindSel=h("select",{id:"pk",onchange:e=>{kind=e.target.value;nS.min=kind==="int"?"8":"5";nS.max=String(PK[kind].max);nS.step=kind==="int"?"4":"1";nEntry.min=nS.min;nEntry.max=nS.max;nEntry.step=nS.step;if(+nS.value>PK[kind].max)nS.value=PK[kind].max;if(+nS.value<+nS.min)nS.value=nS.min;nEntry.value=nS.value;dLab.textContent=PK[kind].eff;upd();}},
+  const kindSel=h("select",{id:"pk",onchange:e=>{kind=e.target.value;nS.min=kind==="int"?"8":"5";nS.max=String(P.id==="kay"?150:PK[kind].max);nS.step=kind==="int"?"4":"1";nEntry.min=nS.min;nEntry.max=nS.max;nEntry.step=nS.step;if(+nS.value>PK[kind].max)nS.value=PK[kind].max;if(+nS.value<+nS.min)nS.value=nS.min;nEntry.value=nS.value;dLab.textContent=PK[kind].eff;upd();}},
     Object.keys(PK).map(k=>h("option",{value:k,selected:k===kind,text:PK[k].lab})));
   function upd(){
     n=+nS.value;d=+dS.value;const pw=power(n,d,kind);const K=PK[kind];
-    if(P.id==="kay"&&d!==challengeEffect){guessFeedback.textContent="The assumed interaction size changed. Check your estimate again.";challengeEffect=d;}
+    if(P.id==="kay"&&d!==challengeEffect){challengeEffect=d;if(!guessInput.value){}else guessFeedback.textContent="The assumed interaction size changed. Check your estimate again.";challengeEffect=d;}
     const fe=v=>K.unit==="d"?"d = "+v.toFixed(2):v.toFixed(2)+" SD";
+    if(P.id==="kay"){const ok=n===56&&Math.abs(d-1.18)<=0.02;matchMsg.textContent=ok?"✓ These are the original study's values: 56 participants and an interaction size of 1.18 SD.":"Set the sliders to the original study: N = 56 and an interaction size of 1.18 SD.";matchMsg.style.color=ok?"var(--gold)":"var(--muted)";}
     nL.textContent=K.nTxt(n);dL.textContent=fe(d);
     pOut.textContent="Power "+Math.round(pw*100)+"%";
     bar.firstChild.style.width=(pw*100)+"%";bar.lastChild.style.left="80%";
@@ -541,8 +540,8 @@ function powerCard(P){
     h("div",{class:"pwgrid"},h("div",null,h("label",{for:"pn",class:"small muted",text:kind==="int"?"Total participants (N)":"Sample size"}),nS,h("div",{class:"n-entry-row"},h("label",{for:"pNEntry",class:"small muted",text:"Enter N"}),nEntry),nEntryError,nL),h("div",null,dLab,dS,dL)),
     h("div",{class:"row",style:"margin:6px 0 10px"},
       c.pub?h("button",{class:"btn ghost",onclick:()=>{dS.value=Math.max(0.05,+(c.pub/2).toFixed(2));upd();},text:"Try half the published effect"}):null,
-      h("button",{class:"btn ghost",onclick:()=>{kind=c.kind;kindSel.value=c.kind;nS.min=kind==="int"?"8":"5";nS.max=String(PK[kind].max);nS.step=kind==="int"?"4":"1";nEntry.min=nS.min;nEntry.max=nS.max;nEntry.step=nS.step;nS.value=P.id==="kay"?8:c.n;nEntry.value=nS.value;dS.value=P.id==="kay"?1.18:c.d;dLab.textContent=PK[kind].eff;upd();},text:"Reset"})),
-    challenge,pOut,bar,h("div",{class:"small muted",style:"text-align:right",text:"line = 80% target"}),info);
+      h("button",{class:"btn ghost",onclick:()=>{kind=c.kind;kindSel.value=c.kind;nS.min=kind==="int"?"8":"5";nS.max=String(P.id==="kay"?150:PK[kind].max);nS.step=kind==="int"?"4":"1";nEntry.min=nS.min;nEntry.max=nS.max;nEntry.step=nS.step;nS.value=P.id==="kay"?20:c.n;nEntry.value=nS.value;dS.value=P.id==="kay"?0.4:c.d;dLab.textContent=PK[kind].eff;upd();},text:"Reset"})),
+    matchMsg,challenge,pOut,bar,h("div",{class:"small muted",style:"text-align:right",text:"line = 80% target"}),info);
   upd();return wrap;
 }
 /* Precision card for a proportion (choice blindness): Wilson 95% interval */
@@ -599,7 +598,7 @@ function viewFinal(){
 }
 
 /* ---------- router ---------- */
-function render(){document.body.classList.toggle("playing",S.screen==="play"&&!S.board&&S.st>=0&&!S.rev[S.pi]);if(S.board&&S.screen==="play")viewBoard();else if(S.screen==="home")viewHome();else if(S.screen==="setup")viewSetup();else if(S.screen==="final")viewFinal();else viewPlay();}
+function render(){document.body.classList.toggle("playing",S.screen==="play"&&!S.board);if(S.board&&S.screen==="play")viewBoard();else if(S.screen==="home")viewHome();else if(S.screen==="setup")viewSetup();else if(S.screen==="final")viewFinal();else viewPlay();}
 const restored=load();
 S=restored||fresh();
 const needsOrderMigration=!!(restored&&restored.orderVersion!==1);
@@ -681,10 +680,10 @@ window.__test={betNet,paperNet,chipsUsed,power,requiredN,bf01jzs,bf01bic,wilson,
 .dot-grid i.hit{background:var(--real);border-color:#D7FFEA}
 .result{position:relative;border-left:8px solid var(--hoax)}
 .result.real{border-left-color:var(--real)}
-.stamp{position:absolute;right:16px;top:14px;font:700 26px var(--display);letter-spacing:.14em;border:3px solid currentColor;padding:2px 12px;transform:rotate(-6deg);color:var(--hoax);opacity:.9}
+.stamp{position:static;display:block;width:max-content;max-width:100%;margin:6px auto 30px;font:700 clamp(64px,11vw,130px)/1 var(--display);letter-spacing:.1em;border:8px solid currentColor;padding:.04em .22em;transform:rotate(-4deg);color:var(--hoax);opacity:1;text-align:center}
 .result.real .stamp{color:var(--real)}
-.result h2{padding-right:130px}
-@media (max-width:560px){.stamp{position:static;display:inline-block;margin-bottom:8px}.result h2{padding-right:0}}
+.result h2{padding-right:0;margin:0 0 8px}.keypts{margin:0 0 10px;padding-left:22px;font-size:1.1em}.keypts li{margin-bottom:6px}
+
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
@@ -730,7 +729,7 @@ h2{color:var(--gold)}
 .btn.ghost{background:transparent;color:var(--gold);border-color:rgba(232,185,74,.55);box-shadow:none}
 .btn.ghost:hover{border-color:var(--gold);background:rgba(232,185,74,.1)}
 .playing .mast{display:none}.playing .wrap{padding-top:10px}
-.paper{padding:10px 16px!important;margin-bottom:10px!important}.paper .ttl{font-size:18px!important;margin:2px 0!important}.paper p{margin:2px 0!important}.locksum{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
+.paper{padding:10px 16px!important;margin-bottom:10px!important}.paper .ttl{font-size:clamp(24px,3.2vw,36px)!important;line-height:1.15!important;margin:4px 0 6px!important}.betstrip{margin:4px 0 12px;color:var(--gold)}.betstrip span{font-size:.6em;color:var(--muted);letter-spacing:.06em}.paper p{margin:2px 0!important}.locksum{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;align-items:start}.stage .card{margin-bottom:12px}.stage-info,.stage-bet{min-width:0}
 @media (max-width:860px){.stage{grid-template-columns:1fr}}
 .btn.ghost.on{background:rgba(232,185,74,.22);border-color:var(--gold)}
