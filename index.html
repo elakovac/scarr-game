@@ -94,7 +94,7 @@ const PAPERS=[
   {h:"The original finding",p:["The original study found a statistically significant interaction between the prime (cooperative vs competitive reminders) and task order (thinking about how to interpret the game before or after saying how you would act). The priming effect was stronger when people had interpreted the situation first."],
    stats:[["Participants (N)","56, spread over four conditions"],["Reported result","Significant interaction"]]},
   {h:"The design",p:["A 2 × 2 design: prime (cooperative vs competitive) × task order (before vs after). 56 participants over four conditions is about 14 per condition.","An interaction asks whether one effect differs between conditions, and that takes more participants than a simple effect. Use the power check below."]}],
- calc:{kind:"int",n:56,d:0.5,pub:null,note:"N = 56 in total, about 14 per condition. The interaction size is how much bigger the priming effect is in one task order than in the other, in standard-deviation units. The card does not give it, so 0.5 is an assumption. Try other values."},
+ calc:{kind:"int",n:8,d:1.18,pub:null,note:"Start with the smallest balanced sample for four conditions: N = 8 (2 per condition). Enter the original N = 56 to check its estimated power. The starting interaction size, d ≈ 1.18, is a rough conversion of partial η² = .08, the smallest original effect the replication authors used for planning; it is not a precise estimate of this interaction and may be inflated."},
  outcome:false,
  verdict:"Did not replicate",
  rep:"Belaus, Reyna and Freidin (2018) ran a close replication of the same 2 × 2 design with 346 participants, more than six times the original sample, designed for 95% power. The interaction was not significant: F(1, 340) = 0.310, p = .578. A second replication with monetary incentives also found no evidence for the original effect. The authors note the original materials were not available, but concluded their results question the existence of the original finding.",
@@ -259,6 +259,20 @@ function rackResult(t,o){
   const net=paperNet(bs,o);
   return rack(list,S.teams[t]+": net "+fmt(net)+" chips this paper");
 }
+function kayFindingViz(){
+  return h("div",{class:"finding-viz","aria-label":"Two by two layout of priming condition and task order"},
+    h("h3",{text:"The reported 2 × 2 interaction"}),
+    h("p",{class:"small muted",text:"The priming effect depended on task order. The authors reported a stronger cooperative-versus-competitive difference when participants interpreted the game before deciding."}),
+    h("div",{class:"scroll"},h("table",{class:"finding-table"},
+      h("thead",null,h("tr",null,
+        h("th",{scope:"col",text:"Prime"}),
+        h("th",{scope:"col"},h("b",{text:"Decision first"}),h("span",{text:"Smaller priming effect"})),
+        h("th",{scope:"col"},h("b",{text:"Interpretation first"}),h("span",{text:"Stronger priming effect"})))),
+      h("tbody",null,
+        h("tr",null,h("th",{scope:"row",text:"Cooperative prime"}),h("td",{text:"Cooperative prime × decision first"}),h("td",{text:"Cooperative prime × interpretation first"})),
+        h("tr",null,h("th",{scope:"row",text:"Competitive prime"}),h("td",{text:"Competitive prime × decision first"}),h("td",{text:"Competitive prime × interpretation first"}))))),
+    h("p",{class:"small muted finding-note",text:"The boxes show the four conditions and the reported direction; no participant counts or cell means are shown yet."}));
+}
 function lockedBetsCard(P){
   const bs=(S.bets[S.pi]&&S.bets[S.pi][0])||[];
   const labels=["After the claim","After the original finding"];
@@ -291,7 +305,8 @@ function viewPlay(){
     nodes.push(h("section",{class:"card reveal"+(i===shown-1&&!revealed?" new":"")},
       h("h3",{text:"Reveal "+(i+1)+" of 3 · "+R.h}),
       R.p.map(t=>h("p",{text:t})),
-      R.stats?h("dl",{class:"stats"},R.stats.map(r=>[h("dt",{text:r[0]}),h("dd",{text:r[1]})])):null));
+      R.stats&&!(P.id==="kay"&&i===1)?h("dl",{class:"stats"},R.stats.map(r=>[h("dt",{text:r[0]}),h("dd",{text:r[1]})])):null,
+      P.id==="kay"&&i===1?kayFindingViz():null));
     if(i===2&&P.calc)nodes.push(P.calc.kind==="prop"?propCard(P):powerCard(P));
   }
   if(!revealed&&S.st>0)nodes.push(lockedBetsCard(P));
@@ -379,15 +394,29 @@ const PK={
   int:{lab:"2 × 2 interaction (total N)",max:400,eff:"Interaction size: how much one effect differs from the other, in SD",unit:"SD",nTxt:n=>"N = "+n+" in total ("+(Math.round(n/4*10)/10)+" per condition)",who:"participants in total"}
 };
 function powerCard(P){
-  const c=P.calc;let kind=c.kind,n=c.n,d=c.d;
+  const c=P.calc;let kind=c.kind,n=P.id==="kay"?8:c.n,d=P.id==="kay"?1.18:c.d;
   const pOut=h("div",{class:"pw-num"});const bar=h("div",{class:"pw-bar"},h("i"),h("u"));
   const info=h("p",{class:"small"});
-  const nS=h("input",{type:"range",id:"pn",min:kind==="int"?"8":"5",max:String(PK[kind].max),step:"1",value:n});
+  const nS=h("input",{type:"range",id:"pn",min:kind==="int"?"8":"5",max:String(PK[kind].max),step:kind==="int"?"4":"1",value:n});
+  const nEntry=h("input",{type:"number",id:"pNEntry",min:kind==="int"?"8":"5",max:String(PK[kind].max),step:kind==="int"?"4":"1",value:n,inputmode:"numeric","aria-label":"Total sample size"});
+  const nEntryError=h("p",{class:"small warn",role:"alert"});
   const dS=h("input",{type:"range",id:"pd",min:"0.05",max:"1.5",step:"0.01",value:d});
   const nL=h("output",{for:"pn"});const dL=h("output",{for:"pd"});
   const dLab=h("label",{for:"pd",class:"small muted",text:PK[kind].eff});
+  const guessInput=h("input",{type:"number",id:"nGuess",min:"8",max:"5000",step:"4",placeholder:"e.g. 200",inputmode:"numeric","aria-label":"Your estimated total sample size for 80 percent power"});
+  const guessFeedback=h("p",{class:"small muted",role:"status","aria-live":"polite"});
+  const challenge=P.id==="kay"?h("div",{class:"n-challenge"},
+    h("h3",{text:"Sample-size challenge"}),
+    h("p",{class:"small",text:"How many participants total would this four-condition study need for 80% power? Enter your estimate, using the assumed interaction size above."}),
+    h("div",{class:"row",style:"align-items:center"},h("label",{for:"nGuess",class:"small muted",text:"Your estimated total N"}),guessInput,h("button",{class:"btn ghost",type:"button",onclick:()=>{
+      const guess=Number(guessInput.value);
+      if(!Number.isInteger(guess)||guess<8||guess>5000||guess%4!==0){guessFeedback.textContent="Enter a total from 8 to 5,000 that can be divided evenly across four conditions.";return;}
+      const required=requiredN(d,"int",0.8),target=required?Math.ceil(required/4)*4:null,guessPower=power(guess,d,"int");
+      guessFeedback.textContent="At N = "+guess+" ("+(guess/4)+" per condition), estimated power is "+Math.round(guessPower*100)+"%. For 80% power at this assumed interaction size, the estimate is "+(target?"about N = "+target+" total ("+(target/4)+" per condition).":"more than 5,000 participants total.");
+    },text:"Check estimate"})),guessFeedback):null;
+  let challengeEffect=d;
   const vizTitle=h("h3",{text:"See what power means"});
-  const vizNote=h("p",{class:"small muted",text:"The curve shows the chance of p < .05 if an effect of the assumed size is real. It is an illustration, not a reconstruction of the original study's true effect."});
+  const vizNote=h("p",{class:"small muted",text:"The curve shows the chance of p < .05 if the assumed effect is real. Starting d ≈ 1.18 is a rough conversion of partial η² = .08, which the replication authors used for planning. This simple calculator does not reproduce their G*Power analysis exactly. Since the estimate came from a small study, try smaller effect sizes on the slider too."});
   const designCell=label=>h("td",null,h("b",{text:label+" prime"}),h("span",{text:"n ≈ 14"}));
   const designTable=h("table",{class:"design-table"},
     h("thead",null,h("tr",null,h("th",{scope:"col",text:"Prime"}),h("th",{scope:"col",text:"Interpret the game, then decide"}),h("th",{scope:"col",text:"Decide, then interpret the game"}))),
@@ -405,27 +434,33 @@ function powerCard(P){
   const dots=h("div",{class:"sim-dots"});
   const simSummary=h("p",{class:"small muted","aria-live":"polite"});
   function svgNode(tag,attrs={},txt){const e=document.createElementNS(svgNS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;svg.append(e);return e;}
-  const viz=h("section",{class:"power-viz"},design,vizTitle,vizNote,svg,h("div",{class:"small muted",text:"Total sample size (N) · the dashed line marks 80% power"}),h("h3",{text:"Imagine running the study 100 times"}),h("p",{class:"small muted",text:"Each dot is one simulated study. Green means p < .05; muted means it missed the effect, even though the assumed effect is real."}),dots,simSummary);
-  const kindSel=h("select",{id:"pk",onchange:e=>{kind=e.target.value;nS.min=kind==="int"?"8":"5";nS.max=String(PK[kind].max);if(+nS.value>PK[kind].max)nS.value=PK[kind].max;if(+nS.value<+nS.min)nS.value=nS.min;dLab.textContent=PK[kind].eff;upd();}},
+  const refLegend=h("div",{class:"power-legend"},
+    h("span",null,h("i",{class:"orig"}),"Original N = 56"),
+    h("span",null,h("i",{class:"plan"}),"Replication target N = 202"),
+    h("span",null,h("i",{class:"recruited"}),"Replication N = 346"));
+  const viz=h("section",{class:"power-viz"},design,vizTitle,vizNote,svg,refLegend,h("div",{class:"small muted",text:"Total sample size (N), log scale · dashed horizontal line = 80% power"}),h("h3",{text:"Imagine running the study 100 times"}),h("p",{class:"small muted",text:"Each dot is one simulated study. Green means p < .05; muted means it missed the effect, even though the assumed effect is real."}),dots,simSummary);
+  const kindSel=h("select",{id:"pk",onchange:e=>{kind=e.target.value;nS.min=kind==="int"?"8":"5";nS.max=String(PK[kind].max);nS.step=kind==="int"?"4":"1";nEntry.min=nS.min;nEntry.max=nS.max;nEntry.step=nS.step;if(+nS.value>PK[kind].max)nS.value=PK[kind].max;if(+nS.value<+nS.min)nS.value=nS.min;nEntry.value=nS.value;dLab.textContent=PK[kind].eff;upd();}},
     Object.keys(PK).map(k=>h("option",{value:k,selected:k===kind,text:PK[k].lab})));
   function upd(){
     n=+nS.value;d=+dS.value;const pw=power(n,d,kind);const K=PK[kind];
+    if(P.id==="kay"&&d!==challengeEffect){guessFeedback.textContent="The assumed interaction size changed. Check your estimate again.";challengeEffect=d;}
     const fe=v=>K.unit==="d"?"d = "+v.toFixed(2):v.toFixed(2)+" SD";
     nL.textContent=K.nTxt(n);dL.textContent=fe(d);
     pOut.textContent="Power "+Math.round(pw*100)+"%";
     bar.firstChild.style.width=(pw*100)+"%";bar.lastChild.style.left="80%";
-    const need=requiredN(d,kind,0.8);const minE=minDetectable(n,kind);
-    info.textContent="If a real effect of "+fe(d)+" exists, a study with "+K.nTxt(n)+" detects it "+Math.round(pw*100)+"% of the time. To reach 80% power you would need about "+(need?need:"more than 5,000")+" "+K.who+". With this sample, only an observed effect of at least "+fe(minE)+" would reach p < .05.";
+    const minE=minDetectable(n,kind);
+    info.textContent="If a real effect of "+fe(d)+" exists, a study with "+K.nTxt(n)+" detects it "+Math.round(pw*100)+"% of the time. With this sample, only an observed effect of at least "+fe(minE)+" would reach p < .05.";
     if(kind==="int"){
       svg.replaceChildren();
       const L=58,R=620,T=18,B=244,xMax=400;
       const X=v=>L+(v-8)/(xMax-8)*(R-L),Y=v=>B-v*(B-T);
       for(let v=0;v<=1.001;v+=0.2){svgNode("line",{x1:L,y1:Y(v),x2:R,y2:Y(v),stroke:v===0.8?"#E8B94A":"#2E5A47","stroke-width":v===0.8?2:1,"stroke-dasharray":v===0.8?"6 4":""});svgNode("text",{x:L-9,y:Y(v)+4,"text-anchor":"end",fill:"#B7C6B3","font-size":12},Math.round(v*100)+"%");}
       svgNode("line",{x1:L,y1:B,x2:R,y2:B,stroke:"#B7C6B3"});
+      [8,56,202,346,400].forEach(tick=>{const xx=X(tick);svgNode("line",{x1:xx,y1:B,x2:xx,y2:B+5,stroke:"#B7C6B3"});svgNode("text",{x:xx,y:B+18,"text-anchor":tick===8?"start":tick===400?"end":"middle",fill:"#B7C6B3","font-size":11},String(tick));});
       let path="";for(let nn=8;nn<=400;nn+=2){const pt=X(nn)+","+Y(power(nn,d,"int"));path+=(nn===8?"M":"L")+pt;}
       svgNode("path",{d:path,fill:"none",stroke:"#55D69B","stroke-width":4,"stroke-linejoin":"round"});
-      const marks=[{n:56,label:"Original 56"},{n:202,label:"Target 202"},{n:346,label:"Recruited 346"}];
-      marks.forEach((m,i)=>{const xx=X(m.n),yy=Y(power(m.n,d,"int"));svgNode("line",{x1:xx,y1:T,x2:xx,y2:B,stroke:"#B7C6B3","stroke-width":1,"stroke-dasharray":"3 5",opacity:.75});svgNode("circle",{cx:xx,cy:yy,r:5,fill:"#E8B94A",stroke:"#0A3324","stroke-width":2});svgNode("text",{x:xx,y:B+18+(i===1?13:0),"text-anchor":m.n>315?"end":m.n<80?"start":"middle",fill:"#F6EDD3","font-size":11},m.label);});
+      const marks=[{n:56,color:"#E8B94A"},{n:202,color:"#B7C6B3"},{n:346,color:"#55D69B"}];
+      marks.forEach(m=>{const xx=X(m.n),yy=Y(power(m.n,d,"int"));svgNode("line",{x1:xx,y1:T,x2:xx,y2:B,stroke:m.color,"stroke-width":2,"stroke-dasharray":"3 5",opacity:.9});svgNode("circle",{cx:xx,cy:yy,r:5,fill:m.color,stroke:"#0A3324","stroke-width":2});});
       const sx=X(n),sy=Y(pw);svgNode("line",{x1:sx,y1:T,x2:sx,y2:B,stroke:"#FF7A72","stroke-width":2,"stroke-dasharray":"5 4"});svgNode("circle",{cx:sx,cy:sy,r:7,fill:"#FF7A72",stroke:"#F6EDD3","stroke-width":2});
       svgNode("text",{x:(L+R)/2,y:294,"text-anchor":"middle",fill:"#B7C6B3","font-size":13},"Total sample size (N)");
       dots.replaceChildren();
@@ -435,15 +470,17 @@ function powerCard(P){
       viz.hidden=false;
     }else{viz.hidden=true;}
   }
-  nS.addEventListener("input",upd);dS.addEventListener("input",upd);
+  nS.addEventListener("input",()=>{nEntry.value=nS.value;nEntryError.textContent="";upd();});
+  nEntry.addEventListener("change",()=>{const v=Number(nEntry.value),min=Number(nEntry.min),max=Number(nEntry.max);if(!Number.isInteger(v)||v<min||v>max||(kind==="int"&&v%4!==0)){nEntryError.textContent=kind==="int"?"Enter a total N from 8 to 400 divisible by four so the four conditions stay balanced.":"Enter a whole number within the sample-size range.";return;}nEntryError.textContent="";nS.value=v;upd();});
+  dS.addEventListener("input",upd);
   const wrap=h("section",{class:"card"},h("h3",{text:"Power check"}),
     h("p",{class:"small muted",text:c.note}),
-    h("div",{class:"row",style:"align-items:center;margin-bottom:8px"},h("label",{for:"pk",class:"muted small",text:"Design"}),kindSel),
-    h("div",{class:"pwgrid"},h("div",null,h("label",{for:"pn",class:"small muted",text:"Sample size"}),nS,nL),h("div",null,dLab,dS,dL)),
+    P.id==="kay"?null:h("div",{class:"row",style:"align-items:center;margin-bottom:8px"},h("label",{for:"pk",class:"muted small",text:"Design"}),kindSel),
+    h("div",{class:"pwgrid"},h("div",null,h("label",{for:"pn",class:"small muted",text:kind==="int"?"Total participants (N)":"Sample size"}),nS,h("div",{class:"n-entry-row"},h("label",{for:"pNEntry",class:"small muted",text:"Enter N"}),nEntry),nEntryError,nL),h("div",null,dLab,dS,dL)),
     h("div",{class:"row",style:"margin:6px 0 10px"},
       c.pub?h("button",{class:"btn ghost",onclick:()=>{dS.value=Math.max(0.05,+(c.pub/2).toFixed(2));upd();},text:"Try half the published effect"}):null,
-      h("button",{class:"btn ghost",onclick:()=>{kind=c.kind;kindSel.value=c.kind;nS.min=kind==="int"?"8":"5";nS.max=String(PK[kind].max);nS.value=c.n;dS.value=c.d;dLab.textContent=PK[kind].eff;upd();},text:"Reset"})),
-    pOut,bar,h("div",{class:"small muted",style:"text-align:right",text:"line = 80% target"}),info,viz,
+      h("button",{class:"btn ghost",onclick:()=>{kind=c.kind;kindSel.value=c.kind;nS.min=kind==="int"?"8":"5";nS.max=String(PK[kind].max);nS.step=kind==="int"?"4":"1";nEntry.min=nS.min;nEntry.max=nS.max;nEntry.step=nS.step;nS.value=P.id==="kay"?8:c.n;nEntry.value=nS.value;dS.value=P.id==="kay"?1.18:c.d;dLab.textContent=PK[kind].eff;upd();},text:"Reset"})),
+    challenge,pOut,bar,h("div",{class:"small muted",style:"text-align:right",text:"line = 80% target"}),info,viz,
     h("p",{class:"small muted",text:"This is an approximate power calculation. Use it to compare how sample size and the assumed interaction size change the chance of detecting an effect."}));
   upd();return wrap;
 }
@@ -553,7 +590,29 @@ window.__test={betNet,paperNet,chipsUsed,power,requiredN,bf01jzs,bf01bic,wilson,
 .design-table td b,.design-table td span{display:block}
 .design-table td span{margin-top:4px;color:var(--muted);font-size:13px}
 .interaction-callout{margin:12px 0 6px;padding:10px 12px;border-left:4px solid var(--gold);background:rgba(232,185,74,.08);font-weight:600}
+.finding-viz{margin-top:14px;padding:14px;border:1px solid rgba(232,185,74,.42);border-radius:8px;background:rgba(0,0,0,.12)}
+.finding-viz h3{margin:16px 0 8px}
+.finding-table{width:100%;border-collapse:separate;border-spacing:7px;min-width:520px;font-size:14px}
+.finding-table th,.finding-table td{padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);text-align:left;vertical-align:middle}
+.finding-table thead th{background:rgba(232,185,74,.1);color:var(--gold)}
+.finding-table thead th b,.finding-table thead th span{display:block}
+.finding-table thead th span{margin-top:4px;color:var(--muted);font:400 12px var(--body)}
+.finding-table tbody th{color:var(--ink);border-color:rgba(232,185,74,.4)}
+.finding-note{margin:10px 0 0}
+.n-entry-row{display:flex;align-items:center;gap:8px;margin:6px 0}
+.n-entry-row input{width:6.5rem}
+.n-challenge{border:1px solid rgba(232,185,74,.4);border-radius:8px;background:rgba(232,185,74,.07);padding:14px 16px;margin:18px 0}
+.n-challenge h3{margin:0 0 8px}
+.n-challenge p{margin:6px 0}
+.n-challenge input{width:8rem}
+.n-challenge .row{margin-top:10px}
 .power-curve{display:block;width:100%;height:auto;margin:8px 0 0;overflow:visible}
+.power-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:6px 0 2px;font-size:13px;color:var(--muted)}
+.power-legend span{display:inline-flex;align-items:center;gap:6px}
+.power-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#E8B94A}
+.power-legend i.plan{background:#B7C6B3}
+.power-legend i.recruited{background:#55D69B}
+.power-legend i.orig{background:#E8B94A}
 .sim-dots{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin:10px 0}
 .sim-group>b{display:block;margin-bottom:8px;font-variant-numeric:tabular-nums}
 .dot-grid{display:grid;grid-template-columns:repeat(10,12px);gap:4px;width:max-content;max-width:100%}
